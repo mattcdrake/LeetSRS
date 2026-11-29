@@ -56,6 +56,7 @@ it.each([callback, 'https://fec292f403871813f2c7a41024e0a452037396d7.extensions.
     expect(url.searchParams.get('redirect_uri')).toBe(redirectUri);
     expect(url.searchParams.get('scope')).toBe('gist offline_access');
     expect(url.searchParams.get('code_challenge_method')).toBe('S256');
+    expect(url.searchParams.get('prompt')).toBe('select_account');
     expect(fetch).toHaveBeenNthCalledWith(
       1,
       'https://auth.leetsrs.com/exchange',
