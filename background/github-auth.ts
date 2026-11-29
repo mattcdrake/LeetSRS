@@ -167,6 +167,8 @@ function launchGithubSignIn(): void {
       state,
       code_challenge: challenge,
       code_challenge_method: 'S256',
+      // Without this, GitHub silently reuses the browser's signed-in account, so users cannot switch accounts.
+      prompt: 'select_account',
     }).toString();
     const result = await browser.identity.launchWebAuthFlow({ url: url.href, interactive: true });
     if (!result) throw new Error('Sign-in cancelled');
