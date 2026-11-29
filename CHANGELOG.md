@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.3](https://github.com/mattcdrake/LeetSRS/compare/v1.7.2...v1.7.3) (2026-11-29)
+
+
+### Bug Fixes
+
+* let users choose a GitHub account when signing in ([#814](https://github.com/mattcdrake/LeetSRS/issues/814)) ([0ff04e5](https://github.com/mattcdrake/LeetSRS/commit/0ff04e5d6d100c422127dde187594906934fd392)), closes [#813](https://github.com/mattcdrake/LeetSRS/issues/813)
+
 ## [1.7.2](https://github.com/mattcdrake/LeetSRS/compare/v1.7.1...v1.7.2) (2026-11-23)
 
 
