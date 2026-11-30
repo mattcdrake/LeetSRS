@@ -28985,7 +28985,7 @@
   "2504": {
     "frontendId": "2504",
     "title": "Concatenate the Name and the Profession",
-    "translatedTitle": "把名字和职业联系起来",
+    "translatedTitle": "把名字和职业连接起来",
     "slug": "concatenate-the-name-and-the-profession",
     "difficulty": "easy",
     "isPaidOnly": true,
@@ -37949,7 +37949,7 @@
   "2987": {
     "frontendId": "2987",
     "title": "Find Expensive Cities",
-    "translatedTitle": "寻找房价最贵的城市",
+    "translatedTitle": "寻找房价贵的城市",
     "slug": "find-expensive-cities",
     "difficulty": "easy",
     "isPaidOnly": true,
@@ -59571,6 +59571,71 @@
     "title": "Minimum Cost to Delete Array",
     "translatedTitle": "删除数组的最小代价",
     "slug": "minimum-cost-to-delete-array",
+    "difficulty": "hard",
+    "isPaidOnly": false,
+    "topics": [],
+    "sources": [
+      "leetcode.cn",
+      "leetcode.com"
+    ]
+  },
+  "4124": {
+    "frontendId": "4124",
+    "title": "Minimum Operations to Make Mountain Array II",
+    "translatedTitle": "构造山脉数组的最少操作次数 II",
+    "slug": "minimum-operations-to-make-mountain-array-ii",
+    "difficulty": "hard",
+    "isPaidOnly": true,
+    "topics": [],
+    "sources": [
+      "leetcode.cn",
+      "leetcode.com"
+    ]
+  },
+  "4125": {
+    "frontendId": "4125",
+    "title": "Find the Mirror Exception",
+    "translatedTitle": "找出镜像例外",
+    "slug": "find-the-mirror-exception",
+    "difficulty": "easy",
+    "isPaidOnly": false,
+    "topics": [],
+    "sources": [
+      "leetcode.cn",
+      "leetcode.com"
+    ]
+  },
+  "4126": {
+    "frontendId": "4126",
+    "title": "Count Valid K-Distance Strings",
+    "translatedTitle": "统计有效的 K 距离字符串数目",
+    "slug": "count-valid-k-distance-strings",
+    "difficulty": "medium",
+    "isPaidOnly": false,
+    "topics": [],
+    "sources": [
+      "leetcode.cn",
+      "leetcode.com"
+    ]
+  },
+  "4127": {
+    "frontendId": "4127",
+    "title": "Maximum Billboard Revenue",
+    "translatedTitle": "最大广告牌收益",
+    "slug": "maximum-billboard-revenue",
+    "difficulty": "medium",
+    "isPaidOnly": false,
+    "topics": [],
+    "sources": [
+      "leetcode.cn",
+      "leetcode.com"
+    ]
+  },
+  "4128": {
+    "frontendId": "4128",
+    "title": "Weighted Range Sum Queries",
+    "translatedTitle": "查询子数组加权和",
+    "slug": "weighted-range-sum-queries",
     "difficulty": "hard",
     "isPaidOnly": false,
     "topics": [],
