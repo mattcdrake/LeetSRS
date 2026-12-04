@@ -27,8 +27,6 @@ LeetSRS uses your ratings and review history with the [FSRS spaced repetition al
 
 Choose **Blind 75**, **NeetCode 150**, **NeetCode 250**, **Grind 75**, or **LeetCode 热题 100**. Track your progress and see your next suggested problem while previously rated problems stay in your review schedule. You can also add problems outside a roadmap.
 
-The Hot 100 roadmap groups the official LeetCode questions by CodeTop interview frequency across all companies, roles, and time periods. The groupings use the December 3, 2026 snapshot. [CodeTop frequency rankings](https://codetop.cc/home)
-
 Set a daily limit for new problems, pause individual problems, and track your streaks.
 
 ## Your data
