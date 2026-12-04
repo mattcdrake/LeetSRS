@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.0](https://github.com/mattcdrake/LeetSRS/compare/v1.7.3...v1.8.0) (2026-12-04)
+
+
+### Features
+
+* add a LeetCode Hot 100 roadmap ([#818](https://github.com/mattcdrake/LeetSRS/issues/818)) ([0420b3d](https://github.com/mattcdrake/LeetSRS/commit/0420b3d84f4d2d1c2fa6bc0feb97978a3327ecb3))
+
 ## [1.7.3](https://github.com/mattcdrake/LeetSRS/compare/v1.7.2...v1.7.3) (2026-11-29)
 
 
