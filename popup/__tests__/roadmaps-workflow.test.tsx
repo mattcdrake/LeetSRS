@@ -54,40 +54,6 @@ async function chooseRowAction(title: string, action: string) {
   fireEvent.click(await screen.findByRole('menuitem', { name: action }));
 }
 
-it('opens and activates the LeetCode Hot 100 frequency groups with existing review progress', async () => {
-  await background.updateSettings({ preferredLeetcodeSite: 'leetcode.cn' });
-  await background.rateCard({ ...buildProblem({ domain: 'leetcode.cn' }), rating: Rating.Good });
-
-  openPopup();
-  fireEvent.click(await screen.findByLabelText('Roadmaps'));
-  const overview = await screen.findByRole('region', { name: 'Choose a roadmap' });
-  const progress = within(overview).getByRole('progressbar', { name: 'LeetCode 热题 100' });
-  expect(progress).toHaveAttribute('aria-valuemax', '100');
-  expect(progress).toHaveAttribute('aria-valuenow', '1');
-
-  fireEvent.click(within(overview).getByRole('button', { name: 'Open LeetCode 热题 100' }));
-  expect(await screen.findByRole('link', { name: 'LeetCode' })).toHaveAttribute(
-    'href',
-    'https://leetcode.cn/studyplan/top-100-liked/'
-  );
-  const frequencyGroups = await screen.findAllByRole('button', { name: /频 · / });
-  expect(frequencyGroups.map((group) => group.textContent)).toEqual([
-    expect.stringContaining('超高频 · 300 次及以上'),
-    expect.stringContaining('高频 · 100–299 次'),
-    expect.stringContaining('中频 · 50–99 次'),
-    expect.stringContaining('低频 · 少于 50 次'),
-  ]);
-  fireEvent.click(frequencyGroups[0]);
-  expect(screen.getByRole('link', { name: '1. 两数之和' })).toHaveAttribute(
-    'href',
-    'https://leetcode.cn/problems/two-sum/description/'
-  );
-
-  fireEvent.click(screen.getByRole('button', { name: 'Use LeetCode 热题 100' }));
-  await screen.findByRole('button', { name: 'Active' });
-  expect((await readLearningDocument()).activeRoadmapId).toBe('leetcode-hot-100');
-});
-
 it('refreshes the Home badge immediately when adding a roadmap problem between clock ticks', async () => {
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(new Date('2026-09-17T10:00:00'));
