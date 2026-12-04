@@ -25,7 +25,7 @@ LeetSRS uses your ratings and review history with the [FSRS spaced repetition al
 
 ## Roadmaps
 
-Choose **Blind 75**, **NeetCode 150**, **NeetCode 250**, or **Grind 75**. Track your progress and see your next suggested problem while previously rated problems stay in your review schedule. You can also add problems outside a roadmap.
+Choose **Blind 75**, **NeetCode 150**, **NeetCode 250**, **Grind 75**, or **LeetCode 热题 100**. Track your progress and see your next suggested problem while previously rated problems stay in your review schedule. You can also add problems outside a roadmap.
 
 Set a daily limit for new problems, pause individual problems, and track your streaks.
 

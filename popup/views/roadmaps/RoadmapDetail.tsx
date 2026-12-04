@@ -55,7 +55,7 @@ export function RoadmapDetail({ roadmap, isActive }: { roadmap: RoadmapSummary; 
             rel="noopener noreferrer"
             className={`ml-auto inline-flex items-center gap-1 rounded-sm text-xs text-tertiary hover:text-primary ${buttonInteraction}`}
           >
-            {roadmap.id === 'grind-75' ? 'Grind 75' : 'NeetCode'}
+            {roadmap.sourceName}
             <LuArrowUpRight aria-hidden="true" className="size-3" strokeWidth={2} />
           </a>
         </div>
