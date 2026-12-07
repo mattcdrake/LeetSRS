@@ -8556,7 +8556,7 @@
   "1445": {
     "frontendId": "1445",
     "title": "Apples & Oranges",
-    "translatedTitle": "苹果和桔子",
+    "translatedTitle": "苹果和橙子",
     "slug": "apples-oranges",
     "difficulty": "medium",
     "isPaidOnly": true,
@@ -59644,6 +59644,19 @@
       "leetcode.com"
     ]
   },
+  "4129": {
+    "frontendId": "4129",
+    "title": "Count K-Products in Range",
+    "translatedTitle": "统计范围内的 K 乘积数",
+    "slug": "count-k-products-in-range",
+    "difficulty": "hard",
+    "isPaidOnly": true,
+    "topics": [],
+    "sources": [
+      "leetcode.cn",
+      "leetcode.com"
+    ]
+  },
   "413": {
     "frontendId": "413",
     "title": "Arithmetic Slices",
@@ -59656,6 +59669,110 @@
       "dynamic-programming",
       "sliding-window"
     ],
+    "sources": [
+      "leetcode.cn",
+      "leetcode.com"
+    ]
+  },
+  "4130": {
+    "frontendId": "4130",
+    "title": "Time Needed to Receive Candy",
+    "translatedTitle": "获得糖果需要的时间",
+    "slug": "time-needed-to-receive-candy",
+    "difficulty": "medium",
+    "isPaidOnly": false,
+    "topics": [],
+    "sources": [
+      "leetcode.cn",
+      "leetcode.com"
+    ]
+  },
+  "4131": {
+    "frontendId": "4131",
+    "title": "Decrypt the Message",
+    "translatedTitle": "解密消息",
+    "slug": "decrypt-the-message",
+    "difficulty": "medium",
+    "isPaidOnly": false,
+    "topics": [],
+    "sources": [
+      "leetcode.cn",
+      "leetcode.com"
+    ]
+  },
+  "4132": {
+    "frontendId": "4132",
+    "title": "Valid Prefix Sum Rearrangement",
+    "translatedTitle": "重新排列有效前缀和",
+    "slug": "valid-prefix-sum-rearrangement",
+    "difficulty": "medium",
+    "isPaidOnly": false,
+    "topics": [],
+    "sources": [
+      "leetcode.cn",
+      "leetcode.com"
+    ]
+  },
+  "4133": {
+    "frontendId": "4133",
+    "title": "Longest Mirror Subsequence",
+    "translatedTitle": "最长镜像子序列",
+    "slug": "longest-mirror-subsequence",
+    "difficulty": "hard",
+    "isPaidOnly": false,
+    "topics": [],
+    "sources": [
+      "leetcode.cn",
+      "leetcode.com"
+    ]
+  },
+  "4134": {
+    "frontendId": "4134",
+    "title": "K-Step Array Simulation",
+    "translatedTitle": "K 步数组模拟",
+    "slug": "k-step-array-simulation",
+    "difficulty": "easy",
+    "isPaidOnly": false,
+    "topics": [],
+    "sources": [
+      "leetcode.cn",
+      "leetcode.com"
+    ]
+  },
+  "4135": {
+    "frontendId": "4135",
+    "title": "Minimum Steps to Target Cell",
+    "translatedTitle": "到达目标单元格的最少步数",
+    "slug": "minimum-steps-to-target-cell",
+    "difficulty": "medium",
+    "isPaidOnly": false,
+    "topics": [],
+    "sources": [
+      "leetcode.cn",
+      "leetcode.com"
+    ]
+  },
+  "4136": {
+    "frontendId": "4136",
+    "title": "Minimum Operations to Make Array Palindromic",
+    "translatedTitle": "使数组变为回文数组的最少操作次数",
+    "slug": "minimum-operations-to-make-array-palindromic",
+    "difficulty": "medium",
+    "isPaidOnly": false,
+    "topics": [],
+    "sources": [
+      "leetcode.cn",
+      "leetcode.com"
+    ]
+  },
+  "4137": {
+    "frontendId": "4137",
+    "title": "Sort Array Using Prefix Reversals II",
+    "translatedTitle": "通过反转前缀对数组排序 II",
+    "slug": "sort-array-using-prefix-reversals-ii",
+    "difficulty": "hard",
+    "isPaidOnly": false,
+    "topics": [],
     "sources": [
       "leetcode.cn",
       "leetcode.com"
@@ -64585,7 +64702,7 @@
     "title": "Add Binary",
     "translatedTitle": "二进制求和",
     "slug": "add-binary",
-    "difficulty": "easy",
+    "difficulty": "medium",
     "isPaidOnly": false,
     "topics": [
       "bit-manipulation",
