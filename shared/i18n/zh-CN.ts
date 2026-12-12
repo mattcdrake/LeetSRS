@@ -290,7 +290,7 @@ const zhCN: Translations = {
     },
 
     editorReset: {
-      label: '到期时重置代码',
+      resetEditorOnReviewQueue: '到期时重置代码',
       hint: '复习到期题目时，在 LeetCode 和 NeetCode 上用初始代码替换已保存的代码。',
     },
     preferredLeetcodeSite: '首选刷题网站',

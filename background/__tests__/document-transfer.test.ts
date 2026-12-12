@@ -65,7 +65,7 @@ it('imports a legacy backup through the registered service without changing the 
     buildLearningDocument({
       ...converted,
       dataUpdatedAt: backup.dataUpdatedAt,
-      settings: { resetEditorWhenDue: false },
+      settings: { resetEditorOnReviewQueue: false },
     })
   );
   expect(await readGistConnection()).toEqual({ accountId: 1, gistId: 'gist', enabled: false });

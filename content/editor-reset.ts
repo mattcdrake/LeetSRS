@@ -101,7 +101,7 @@ export function setupEditorReset(onResetConfirmed: () => void): () => void {
   async function resetIfDue() {
     const document = await readLearningDocument();
     const settings = resolveLearningDocumentSettings(document);
-    if (!isActive() || !settings.resetEditorWhenDue) return finish();
+    if (!isActive() || !settings.resetEditorOnReviewQueue) return finish();
 
     const problem = await getCurrentProblem();
     const card = findCard(document, problem.frontendId);

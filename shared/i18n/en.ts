@@ -306,7 +306,7 @@ const en = {
     },
 
     editorReset: {
-      label: 'Reset code when due',
+      resetEditorOnReviewQueue: 'Reset code when due',
       hint: 'Replace saved code with starter code on LeetCode and NeetCode for due reviews.',
     },
     preferredLeetcodeSite: 'Preferred practice site',

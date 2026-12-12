@@ -117,11 +117,11 @@ export function ReviewSettingsSection() {
           )}
         </div>
         <SettingsSwitch
-          label={t.settings.editorReset.label}
+          label={t.settings.editorReset.resetEditorOnReviewQueue}
           hint={t.settings.editorReset.hint}
-          isSelected={settings.resetEditorWhenDue}
+          isSelected={settings.resetEditorOnReviewQueue}
           isDisabled={updateSettingsMutation.isPending}
-          onChange={(resetEditorWhenDue) => updateSettingsMutation.mutate({ resetEditorWhenDue })}
+          onChange={(resetEditorOnReviewQueue) => updateSettingsMutation.mutate({ resetEditorOnReviewQueue })}
         />
         <SettingsSwitch
           label={t.settings.reviewSettings.openRatingAfterSolving}

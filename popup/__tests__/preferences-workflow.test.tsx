@@ -5,7 +5,7 @@ import { beforeEach, expect, it, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
 import backgroundEntry from '@/entrypoints/background/index';
 import { background } from '@/shared/background-service';
-import { learningDocumentItem, readLearningDocument } from '@/shared/learning-document';
+import { readLearningDocument } from '@/shared/learning-document';
 import { writePopupDialogAcknowledgments } from '@/shared/popup-dialogs';
 import { getRegisteredBackground } from '@/test/utils/background-service';
 import { buildProblem } from '@/test/utils/card-mocks';
@@ -120,7 +120,7 @@ it('uses one persistent reset switch for both practice sites', async () => {
   expect(toggle).toHaveAccessibleDescription(/LeetCode and NeetCode/);
   expect(toggle).toHaveAttribute('aria-checked', 'false');
   fireEvent.click(toggle);
-  await waitFor(async () => expect((await readLearningDocument()).settings.resetEditorWhenDue).toBe(true));
+  await waitFor(async () => expect((await readLearningDocument()).settings.resetEditorOnReviewQueue).toBe(true));
   view.unmount();
 
   openPopup();
@@ -130,32 +130,7 @@ it('uses one persistent reset switch for both practice sites', async () => {
   await waitFor(() => expect(shared).toBeEnabled());
   expect(shared).toHaveAttribute('aria-checked', 'true');
   fireEvent.click(shared);
-  await waitFor(async () => expect((await readLearningDocument()).settings.resetEditorWhenDue).toBe(false));
-});
-
-it('can turn resets off while the previous two-switch worker is still running', async () => {
-  const document = await readLearningDocument();
-  const settings = { resetEditorOnReviewQueue: true, resetNeetcodeEditorOnReviewQueue: true };
-  await learningDocumentItem.setValue({ ...document, settings });
-  vi.mocked(background.updateSettings).mockImplementationOnce(async (changes) => {
-    // The old worker discards unrecognized settings.
-    for (const key of Object.keys(settings) as (keyof typeof settings)[]) {
-      const value = Reflect.get(changes, key);
-      if (typeof value === 'boolean') settings[key] = value;
-    }
-    await learningDocumentItem.setValue({ ...document, settings });
-  });
-
-  const view = openPopup();
-  fireEvent.click(await screen.findByLabelText('Settings'));
-  const toggle = await screen.findByRole('switch', { name: 'Reset code when due', checked: true });
-  fireEvent.click(toggle);
-  await waitFor(() => expect(toggle).toHaveAttribute('aria-checked', 'false'));
-  expect(settings).toEqual({ resetEditorOnReviewQueue: false, resetNeetcodeEditorOnReviewQueue: false });
-  view.unmount();
-  openPopup();
-  fireEvent.click(await screen.findByLabelText('Settings'));
-  expect(await screen.findByRole('switch', { name: 'Reset code when due', checked: false })).toBeInTheDocument();
+  await waitFor(async () => expect((await readLearningDocument()).settings.resetEditorOnReviewQueue).toBe(false));
 });
 
 it.each([

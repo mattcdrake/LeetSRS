@@ -47,7 +47,7 @@ describe('setupEditorReset', () => {
     await replaceLearningDocument(
       buildLearningDocument({
         cards: { '1': createMockCard(State.Review) },
-        settings: { resetEditorWhenDue: true },
+        settings: { resetEditorOnReviewQueue: true },
       })
     );
   });
@@ -69,7 +69,7 @@ describe('setupEditorReset', () => {
       await replaceLearningDocument(
         buildLearningDocument({
           cards: { '1': card },
-          settings: { resetEditorWhenDue: true },
+          settings: { resetEditorOnReviewQueue: true },
         })
       );
       history.replaceState({}, '', '/problems/two-sum/?envType=study-plan#description');
@@ -95,12 +95,12 @@ describe('setupEditorReset', () => {
 
   it.each([
     ['disabled', buildLearningDocument({ cards: { '1': createMockCard(State.Review) } })],
-    ['unsaved', buildLearningDocument({ settings: { resetEditorWhenDue: true } })],
+    ['unsaved', buildLearningDocument({ settings: { resetEditorOnReviewQueue: true } })],
     [
       'paused',
       buildLearningDocument({
         cards: { '1': createMockCard(State.Review, { paused: true }) },
-        settings: { resetEditorWhenDue: true },
+        settings: { resetEditorOnReviewQueue: true },
       }),
     ],
     [
@@ -112,7 +112,7 @@ describe('setupEditorReset', () => {
             fsrs: { ...createMockCard(State.Review).fsrs, due: Date.parse('2026-09-21T12:00:00Z') },
           },
         },
-        settings: { resetEditorWhenDue: true },
+        settings: { resetEditorOnReviewQueue: true },
       }),
     ],
   ] as const)('preserves code when %s', async (_reason, document) => {

@@ -55,7 +55,7 @@ describe('learning document startup', () => {
       settings: {
         theme: 'light',
         maxNewCardsPerDay: 0,
-        resetEditorWhenDue: false,
+        resetEditorOnReviewQueue: false,
       },
     });
     expect(await readLearningDocument()).toEqual(expected);
@@ -140,7 +140,7 @@ describe('learning document startup', () => {
       buildLearningDocument({
         ...converted,
         dataUpdatedAt: backup.dataUpdatedAt,
-        settings: { theme: 'dark', resetEditorWhenDue: false },
+        settings: { theme: 'dark', resetEditorOnReviewQueue: false },
       })
     );
     expect(await readGistConnection()).toEqual(shared);
