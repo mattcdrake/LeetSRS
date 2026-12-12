@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.0](https://github.com/mattcdrake/LeetSRS/compare/v1.8.0...v1.9.0) (2026-12-12)
+
+
+### Features
+
+* support NeetCode as a preferred practice site ([#831](https://github.com/mattcdrake/LeetSRS/issues/831)) ([cda42b0](https://github.com/mattcdrake/LeetSRS/commit/cda42b04e0008b5e880ab0bee808d4dad767a750))
+
 ## [1.8.0](https://github.com/mattcdrake/LeetSRS/compare/v1.7.3...v1.8.0) (2026-12-04)
 
 
