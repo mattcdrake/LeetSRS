@@ -31,4 +31,14 @@ export const testCatalog: CatalogProblem[] = [
     topics: [],
     sources: ['leetcode.com'],
   },
+  {
+    frontendId: '278',
+    slug: 'first-bad-version',
+    title: 'First Bad Version',
+    translatedTitle: null,
+    difficulty: 'easy',
+    isPaidOnly: false,
+    topics: ['binary-search'],
+    sources: ['leetcode.com', 'leetcode.cn'],
+  },
 ];

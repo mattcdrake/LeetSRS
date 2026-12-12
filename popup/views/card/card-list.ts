@@ -1,6 +1,7 @@
 import type { CardWithProblem } from '@/popup/queries/cards';
 import { localDaysUntil } from '@/shared/calendar';
 import { CARD_FILTERS, type CardFilter, matchesCardFilters } from '@/shared/card-filters';
+import { matchesNeetcodeSearch } from '@/shared/neetcode';
 import { getProblemTitle } from '@/shared/ui/problem-title';
 
 export const CARD_SORTS = ['due', 'id', 'added'] as const;
@@ -57,7 +58,8 @@ export const filterAndSortCards = (
       (card) =>
         !filterText ||
         getProblemTitle(card, card.domain).toLowerCase().includes(searchLower) ||
-        card.frontendId.includes(filterText)
+        card.frontendId.includes(filterText) ||
+        matchesNeetcodeSearch(card.frontendId, searchLower)
     )
     .sort(comparators[sort]);
 };

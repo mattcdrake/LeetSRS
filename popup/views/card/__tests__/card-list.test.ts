@@ -38,6 +38,10 @@ describe('filterAndSortCards', () => {
     expect(getIds(filterAndSortCards(cards, 'tWo SuM'))).toEqual(['two-sum']);
     expect(getIds(filterAndSortCards(cards, '2'))).toEqual(['add-two-numbers']);
     expect(getIds(filterAndSortCards(cards, '子串'))).toEqual(['cn']);
+    expect(getIds(filterAndSortCards(cards, 'Two Integer Sum'))).toEqual(['two-sum']);
+    expect(
+      getIds(filterAndSortCards(cards, 'https://neetcode.io/problems/two-integer-sum/history?list=neetcode150'))
+    ).toEqual(['two-sum']);
     expect(getIds(filterAndSortCards(cards, 'missing'))).toEqual([]);
   });
 

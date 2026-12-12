@@ -27,6 +27,14 @@ LeetSRS uses your ratings and review history with the [FSRS spaced repetition al
 
 Choose **Blind 75**, **NeetCode 150**, **NeetCode 250**, **Grind 75**, or **LeetCode 热题 100**. Track your progress and see your next suggested problem while previously rated problems stay in your review schedule. You can also add problems outside a roadmap.
 
+To open problems on NeetCode, choose **Settings → General → Preferred practice site → neetcode.io**. The popup opens matching questions on NeetCode and uses LeetCode for the rest. You can search **Cards** and **Roadmaps** by NeetCode question URL or slug. Allow LeetSRS to run on `https://neetcode.io` in your browser and reload any open NeetCode tabs.
+
+On supported NeetCode problems, an accepted submission opens the same rating panel as LeetCode. Running test cases does not trigger it. You can turn off **Open rating panel after solving** and still use the LeetSRS button next to **Submit**. Ratings on both sites count toward the same review history.
+
+If a button is missing, open **Home** in the extension on that question. LeetSRS checks the current tab for site access, a stale page, or an unmatched question. After a LeetCode fallback, **Up next** returns to NeetCode when your next problem is available there and NeetCode is your preferred site.
+
+**Settings → Reviews → Reset code when due** applies to both LeetCode and NeetCode. It is off by default. Turning it on replaces saved code with starter code when you open a due question. Back up drafts you want to keep. Opening a NeetCode submission history or solution directly does not trigger a reset.
+
 Set a daily limit for new problems, pause individual problems, and track your streaks.
 
 ## Your data

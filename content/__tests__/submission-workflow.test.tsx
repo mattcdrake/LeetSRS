@@ -29,8 +29,17 @@ beforeEach(async () => {
   backgroundEntry.main();
   createServiceMock(background).reset().use(getRegisteredBackground());
   await background.waitForInitialization();
-  window.history.replaceState({}, '', '/problems/two-sum/');
-  document.body.innerHTML = '<div id="ide-top-btns"><div id="last-group"></div></div>';
+});
+
+const leetcodeToolbar = '<div id="ide-top-btns"><div id="last-group"></div></div>';
+const neetcodeToolbar =
+  '<app-console><div class="submit-toolbar"><app-code-actions></app-code-actions></div></app-console>';
+
+async function openProblem(url = 'https://leetcode.com/problems/two-sum/', toolbar = leetcodeToolbar) {
+  // Change the simulated page origin before both extension worlds start.
+  const { happyDOM } = window as unknown as { happyDOM: { setURL(url: string): void } };
+  happyDOM.setURL(url);
+  document.body.innerHTML = toolbar;
   ctx = new ContentScriptContext('test');
   await act(() => bootstrapContent(ctx));
   const extensionFetch = globalThis.fetch;
@@ -44,7 +53,7 @@ beforeEach(async () => {
   });
   submissionsEntry.main(ctx);
   restorePage = requireDefined(vi.mocked(observeSubmissions).mock.results[0]).value;
-});
+}
 afterEach(() => {
   act(() => ctx.notifyInvalidated());
   restorePage();
@@ -69,6 +78,7 @@ function controls() {
 }
 
 it('opens one panel for an accepted submission, saves a review, and ignores duplicate notifications', async () => {
+  await openProblem();
   const ui = controls();
   await submit(1);
   const good = await ui.findByRole('button', { name: 'Good' });
@@ -93,6 +103,7 @@ it('opens one panel for an accepted submission, saves a review, and ignores dupl
 });
 
 it('persists opt-out after solving while keeping manual rating available', async () => {
+  await openProblem();
   const ui = controls();
   await submit(1);
   fireEvent.click(await ui.findByRole('button', { name: 'Turn off auto-open' }));
@@ -106,4 +117,77 @@ it('persists opt-out after solving while keeping manual rating available', async
   fireEvent.click(good);
   await ui.findByRole('status');
   expect((await readLearningDocument()).cards['1'].fsrs.reps).toBe(1);
+});
+
+const submitPath = '/api/executeCodeFunctionHttp';
+const accepted = { data: { status: { description: 'Accepted' } } };
+
+it('rates the same card after NeetCode replaces its toolbar during a submission', async () => {
+  await openProblem('https://neetcode.io/problems/two-integer-sum/question', neetcodeToolbar);
+  await background.addCard({ frontendId: '1', domain: 'leetcode.cn' });
+  await background.addCard({ frontendId: '2', domain: 'leetcode.com' });
+  await request('/api/runCodeFunctionHttp', accepted, 'POST');
+  await request(submitPath, { data: { status: { description: 'Wrong Answer' } } }, 'POST');
+  await request(`https://example.com${submitPath}`, accepted, 'POST');
+  expect(controls().queryByRole('dialog')).not.toBeInTheDocument();
+
+  await act(async () => {
+    document.body.innerHTML = '';
+  });
+  await request(submitPath, accepted, 'POST');
+  await act(async () => {
+    document.body.innerHTML =
+      '<div class="submit-toolbar"><div><button id="run-button">Run</button><button class="submit-btn">Submit</button></div></div>';
+  });
+  const ui = controls();
+  const good = await ui.findByRole('button', { name: 'Good' });
+  await waitFor(() => expect(good).toBeEnabled());
+  expect(await ui.findByRole('link', { name: /Add Two Numbers/ })).toHaveAttribute(
+    'href',
+    'https://neetcode.io/problems/add-two-numbers/question'
+  );
+  expect((await readLearningDocument()).cards['1'].fsrs.reps).toBe(0);
+  fireEvent.click(good);
+  await ui.findByRole('status');
+  expect((await readLearningDocument()).cards).toMatchObject({ '1': { domain: 'leetcode.cn', fsrs: { reps: 1 } } });
+  fireEvent.keyDown(ui.getByRole('dialog'), { key: 'Escape' });
+  await request(submitPath, accepted, 'POST');
+  expect(await ui.findByRole('dialog')).toBeInTheDocument();
+});
+
+it('ignores stale NeetCode verdicts and unsupported problems and respects manual-only rating', async () => {
+  await openProblem('https://neetcode.io/problems/two-integer-sum/question', neetcodeToolbar);
+  const result = Promise.withResolvers<Response>();
+  network.mockReturnValueOnce(result.promise);
+  const pending = window.fetch(submitPath, { method: 'POST' });
+  await act(async () => {
+    window.history.pushState({}, '', '/problems/add-two-numbers/question');
+    window.history.pushState({}, '', '/problems/two-integer-sum/question');
+    result.resolve(Response.json(accepted));
+    await pending;
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  });
+  expect(controls().queryByRole('dialog')).not.toBeInTheDocument();
+  await background.updateSettings({ openRatingAfterSolving: false });
+  await request(submitPath, accepted, 'POST');
+  expect(controls().queryByRole('dialog')).not.toBeInTheDocument();
+  fireEvent.click(controls().getByRole('button', { name: 'LeetSRS' }));
+  expect(await controls().findByRole('dialog')).toBeInTheDocument();
+  await act(async () => {
+    window.history.pushState({}, '', '/problems/unmapped/question');
+    document.body.innerHTML = neetcodeToolbar;
+  });
+  expect(document.querySelector('leetsrs-control')).toBeNull();
+});
+
+it('returns to the preferred NeetCode site after reviewing a LeetCode-only problem', async () => {
+  await background.updateSettings({ preferredLeetcodeSite: 'neetcode.io' });
+  await background.addCard({ frontendId: '1', domain: 'leetcode.cn' });
+  await openProblem('https://leetcode.com/problems/first-bad-version/description/');
+  const ui = controls();
+  fireEvent.click(await ui.findByRole('button', { name: 'LeetSRS' }));
+  expect(await ui.findByRole('link', { name: /两数之和/ })).toHaveAttribute(
+    'href',
+    'https://neetcode.io/problems/two-integer-sum/question'
+  );
 });

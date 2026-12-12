@@ -12,5 +12,13 @@ export function useSettingsQuery() {
 }
 
 export function useUpdateSettingsMutation() {
-  return useDocumentMutation((changes: Partial<Settings>) => background.updateSettings(changes));
+  return useDocumentMutation((changes: Partial<Settings>) => {
+    const reset = changes.resetEditorWhenDue;
+    if (reset === undefined) return background.updateSettings(changes);
+
+    // An unpacked extension can load the new popup while the previous worker is still running.
+    // Send both old keys in the same request. The current worker stores only resetEditorWhenDue.
+    const update = { ...changes, resetEditorOnReviewQueue: reset, resetNeetcodeEditorOnReviewQueue: reset };
+    return background.updateSettings(update);
+  });
 }
