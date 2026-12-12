@@ -24,17 +24,10 @@ const zhCN: Translations = {
   },
 
   releaseAnnouncement: {
-    title: 'LeetSRS 1.0',
+    title: '现已支持 NeetCode',
     eyebrow: '版本亮点',
-    roadmapsTitle: '下一题，有方向',
-    roadmapsDescription: '跟随 Blind 75、NeetCode 150/250 或 Grind 75 规划练习，用间隔重复持续复习。',
-    calendarTitle: '复习安排，一目了然',
-    calendarDescription: '在全新的日历中查看即将到来的复习。',
-    syncTitle: 'GitHub 同步更简单',
-    syncDescription: '登录 GitHub，即可跨设备同步，无需手动配置令牌。',
-    upgradeTitle: '升级到 1.0？',
-    upgradeSync: '已在使用同步？请在设置中重新登录 GitHub，并选择原有备份以恢复连接。',
-    tryRoadmaps: '探索学习路线',
+    description: '在 neetcode.io 上也能为题目评分、追踪复习。在设置中将 NeetCode 设为练习网站，即可在那里打开题目。',
+    openSettings: '打开设置',
     dismiss: '关闭版本说明',
   },
 

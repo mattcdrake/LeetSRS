@@ -24,18 +24,11 @@ const en = {
   },
 
   releaseAnnouncement: {
-    title: 'LeetSRS 1.0',
+    title: 'Now on NeetCode',
     eyebrow: 'What’s new',
-    roadmapsTitle: 'A plan for your next problem',
-    roadmapsDescription:
-      'Follow Blind 75, NeetCode 150/250, or Grind 75. Find your next problem and keep it fresh with spaced repetition.',
-    calendarTitle: 'See your reviews ahead',
-    calendarDescription: 'Your new calendar puts upcoming reviews in one place.',
-    syncTitle: 'Easier GitHub sync',
-    syncDescription: 'Sign in with GitHub to sync across devices. No token setup.',
-    upgradeTitle: 'Upgrading to 1.0?',
-    upgradeSync: 'Already syncing? Sign in again in Settings and choose your existing backup to reconnect.',
-    tryRoadmaps: 'Try Roadmaps',
+    description:
+      'Rate problems and track reviews on neetcode.io. Choose NeetCode as your practice site in Settings to open problems there.',
+    openSettings: 'Open Settings',
     dismiss: 'Dismiss release notes',
   },
 

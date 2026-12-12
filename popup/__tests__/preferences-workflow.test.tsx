@@ -30,7 +30,7 @@ beforeEach(async () => {
   backgroundEntry.main();
   createServiceMock(background).reset().use(getRegisteredBackground());
   await background.addCard(buildProblem());
-  await writePopupDialogAcknowledgments({ 'release-1.0': true });
+  await writePopupDialogAcknowledgments({ 'release-1.9': true });
 });
 
 const openPopup = () => render(<PopupRoot queryClient={createPopupQueryClient()} />);
