@@ -202,7 +202,7 @@ const en = {
     chooseRoadmap: 'Choose a roadmap',
     addProblemsInstructions: 'On LeetCode or NeetCode, use the',
     addProblemsButton: "button next to 'Submit'.",
-    neetcodeAccess: 'Allow LeetSRS to run on neetcode.io in your browser, then reload this tab.',
+    neetcodeAccess: 'Enable NeetCode support to add problems from this tab.',
     neetcodeReload: 'Reload this NeetCode tab to activate the rating button and submission detection.',
     neetcodeUnmapped: 'This NeetCode question isn’t in the LeetSRS catalog yet.',
     leetcodeCnBanner: {

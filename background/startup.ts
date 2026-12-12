@@ -4,6 +4,7 @@ import { storage } from '#imports';
 import { BADGE_ALARM_NAME, refreshBadge } from '@/background/badge';
 import { resumeGithubSignIn } from '@/background/github-auth';
 import { initializeLearningDocument } from '@/background/legacy/learning-document-startup';
+import { syncNeetcodeScripts } from '@/background/neetcode-scripts';
 import { createBackgroundService } from '@/background/service';
 import { sync, watchGistConnectionChanges } from '@/background/sync';
 import { BACKGROUND_SERVICE_KEY } from '@/shared/background-service';
@@ -62,6 +63,9 @@ export function startBackground() {
     void readyPromise.then(resumeGithubSignIn).catch(() => {});
   };
   // Register synchronously: permission grants can wake a suspended worker.
+  browser.permissions.onAdded.addListener(syncNeetcodeScripts);
+  browser.permissions.onRemoved.addListener(syncNeetcodeScripts);
+  void syncNeetcodeScripts();
   browser.permissions.onAdded.addListener(resumeSignIn);
   resumeSignIn();
   learningDocumentItem.watch(() => {

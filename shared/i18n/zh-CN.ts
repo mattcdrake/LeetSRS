@@ -195,7 +195,7 @@ const zhCN: Translations = {
     chooseRoadmap: '选择学习路线',
     addProblemsInstructions: '在 LeetCode 或 NeetCode 上使用',
     addProblemsButton: '「提交」旁边的按钮添加题目。',
-    neetcodeAccess: '请在浏览器中允许 LeetSRS 访问 neetcode.io，然后刷新此标签页。',
+    neetcodeAccess: '启用 NeetCode 支持以从此标签页添加题目。',
     neetcodeReload: '请刷新此 NeetCode 标签页以启用评分按钮和提交检测。',
     neetcodeUnmapped: '此 NeetCode 题目暂时没有匹配的 LeetSRS 卡片。',
     leetcodeCnBanner: {

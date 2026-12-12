@@ -2,6 +2,7 @@ import { resolve } from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'wxt';
 import pkg from './package.json';
+import { NEETCODE_ORIGIN } from './shared/neetcode';
 
 // See https://wxt.dev/api/config.html
 export default defineConfig({
@@ -40,14 +41,16 @@ export default defineConfig({
     name: '__MSG_extName__',
     description: '__MSG_extDescription__',
     default_locale: 'en',
-    permissions: ['storage', 'alarms', 'activeTab', 'identity'],
+    permissions: ['storage', 'alarms', 'activeTab', 'identity', 'scripting'],
     host_permissions: ['*://*.leetcode.com/*'],
     optional_host_permissions: [
       '*://*.leetcode.cn/*',
+      NEETCODE_ORIGIN,
       'https://auth.leetsrs.com/*',
       'https://api.github.com/*',
       'https://gist.githubusercontent.com/*',
     ],
+    web_accessible_resources: [{ resources: ['content-scripts/content.css'], matches: [NEETCODE_ORIGIN] }],
   }),
   vite: () => ({
     plugins: [tailwindcss()],

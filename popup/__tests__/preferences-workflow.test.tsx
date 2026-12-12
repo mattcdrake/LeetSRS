@@ -134,7 +134,7 @@ it('uses one persistent reset switch for both practice sites', async () => {
 });
 
 it.each([
-  [false, 'Allow LeetSRS to run on neetcode.io'],
+  [false, 'Enable NeetCode support'],
   [true, 'Reload this NeetCode tab'],
 ] as const)('explains a missing NeetCode button with site access %s', async (granted, message) => {
   vi.spyOn(fakeBrowser.tabs, 'query').mockImplementation(async () => [

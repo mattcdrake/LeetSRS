@@ -1,6 +1,7 @@
 import neetcodeSlugs from './neetcode-slugs.json';
 
 export const NEETCODE_STATUS_REQUEST = 'leetsrs:neetcode-status';
+export const NEETCODE_ORIGIN = 'https://neetcode.io/*';
 
 // LeetCode frontend ID → question slug from https://neetcode.io/sitemap.xml.
 // Keep this separate from the catalog, which can be replaced by a remote download.
