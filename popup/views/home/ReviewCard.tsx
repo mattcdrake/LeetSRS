@@ -4,10 +4,10 @@ import { Button } from 'react-aria-components';
 import { LuArrowUpRight } from 'react-icons/lu';
 import { type Grade, State } from 'ts-fsrs';
 import { Difficulty } from '@/popup/components/Difficulty';
+import { useProblemLinks } from '@/popup/hooks/useProblemLinks';
 import { type CardWithProblem, ratingPreviewQueryOptions } from '@/popup/queries/cards';
 import { buttonInteraction } from '@/popup/styles';
 import { ratingSchema } from '@/shared/learning-document';
-import { getLeetcodeProblemUrl } from '@/shared/leetcode-links';
 import { getProblemTitle } from '@/shared/ui/problem-title';
 import { RATING_COLORS } from '@/shared/ui/rating-colors';
 import { useI18n } from '../../contexts/I18nContext';
@@ -22,6 +22,7 @@ type ReviewCardProps = {
 export function ReviewCard({ card, onRate, isProcessing = false, children }: ReviewCardProps) {
   const t = useI18n();
   const id = useId();
+  const { getLink } = useProblemLinks();
   const preview = useQuery(ratingPreviewQueryOptions(card));
 
   return (
@@ -40,7 +41,7 @@ export function ReviewCard({ card, onRate, isProcessing = false, children }: Rev
           )}
         </div>
         <a
-          href={getLeetcodeProblemUrl(card)}
+          href={getLink(card, card.domain).href}
           target="_blank"
           rel="noopener noreferrer"
           className={`mt-1.5 flex items-start gap-1.5 text-stat leading-[22px] font-semibold text-primary hover:text-accent rounded-sm ${buttonInteraction}`}

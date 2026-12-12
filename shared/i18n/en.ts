@@ -24,18 +24,11 @@ const en = {
   },
 
   releaseAnnouncement: {
-    title: 'LeetSRS 1.0',
+    title: 'Now on NeetCode',
     eyebrow: 'What’s new',
-    roadmapsTitle: 'A plan for your next problem',
-    roadmapsDescription:
-      'Follow Blind 75, NeetCode 150/250, or Grind 75. Find your next problem and keep it fresh with spaced repetition.',
-    calendarTitle: 'See your reviews ahead',
-    calendarDescription: 'Your new calendar puts upcoming reviews in one place.',
-    syncTitle: 'Easier GitHub sync',
-    syncDescription: 'Sign in with GitHub to sync across devices. No token setup.',
-    upgradeTitle: 'Upgrading to 1.0?',
-    upgradeSync: 'Already syncing? Sign in again in Settings and choose your existing backup to reconnect.',
-    tryRoadmaps: 'Try Roadmaps',
+    description:
+      'Rate problems and track reviews on neetcode.io. Choose NeetCode as your practice site in Settings to open problems there.',
+    openSettings: 'Open Settings',
     dismiss: 'Dismiss release notes',
   },
 
@@ -200,8 +193,11 @@ const en = {
     freshTitle: 'Start your first review',
     freshDescription: 'Pick a roadmap and LeetSRS will hand you one problem at a time, then schedule reviews for you.',
     chooseRoadmap: 'Choose a roadmap',
-    addProblemsInstructions: 'Add problems on LeetCode using the',
+    addProblemsInstructions: 'On LeetCode or NeetCode, use the',
     addProblemsButton: "button next to 'Submit'.",
+    neetcodeAccess: 'Enable NeetCode support to add problems from this tab.',
+    neetcodeReload: 'Reload this NeetCode tab to activate the rating button and submission detection.',
+    neetcodeUnmapped: 'This NeetCode question isn’t in the LeetSRS catalog yet.',
     leetcodeCnBanner: {
       message: 'Using leetcode.cn? Enable support to add problems.',
       enable: 'Enable',
@@ -249,12 +245,12 @@ const en = {
     groups: { overdue: 'Overdue', today: 'Today', week: 'Next 7 days', later: 'Later', paused: 'Paused' },
     paused: 'Paused',
     hasNote: 'Has note',
-    openOnLeetcode: (title: string) => `Open ${title} on LeetCode`,
+    openProblem: (title: string, site: string) => `Open ${title} on ${site}`,
     solution: 'Solution',
     deleteCard: 'Delete card',
     loadingCards: 'Loading cards...',
     emptyTitle: 'No cards yet',
-    emptyDescription: 'Problems you save from Home, Roadmaps or LeetCode appear here.',
+    emptyDescription: 'Problems you save from Home, Roadmaps, LeetCode or NeetCode appear here.',
     browseRoadmaps: 'Browse roadmaps',
     noMatches: 'No matching cards',
     noMatchesHint: 'Try a different search or filter.',
@@ -304,9 +300,10 @@ const en = {
 
     editorReset: {
       resetEditorOnReviewQueue: 'Reset code when due',
-      hint: 'Start due problems from a blank editor',
+      hint: 'Replace saved code with starter code on LeetCode and NeetCode for due reviews.',
     },
-    preferredLeetcodeSite: 'Preferred LeetCode site',
+    preferredLeetcodeSite: 'Preferred practice site',
+    neetcodeHint: 'Unmatched problems open on LeetCode.',
     leetcodeCn: {
       label: 'leetcode.cn (力扣) support',
       hint: 'Needs an extra browser permission',

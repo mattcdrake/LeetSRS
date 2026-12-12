@@ -3,13 +3,13 @@
 import { act } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ContentScriptContext } from 'wxt/utils/content-script-context';
-import { setupLeetcodeEditorReset } from '@/content/editor-reset';
+import { setupEditorReset } from '@/content/editor-reset';
 import { watchDocumentTranslations } from '@/content/translations';
 import { translations } from '@/shared/i18n/index';
 import { requireDefined } from '@/test/utils/assertions';
 import { bootstrapContent } from '../bootstrap';
 
-vi.mock('@/content/editor-reset', () => ({ setupLeetcodeEditorReset: vi.fn() }));
+vi.mock('@/content/editor-reset', () => ({ setupEditorReset: vi.fn() }));
 vi.mock('@/content/translations', () => ({ watchDocumentTranslations: vi.fn() }));
 
 let ctx: ContentScriptContext;
@@ -39,7 +39,7 @@ beforeEach(() => {
     onChange(translations.en);
     return unwatchTranslations;
   });
-  vi.mocked(setupLeetcodeEditorReset).mockReturnValue(disposeReset);
+  vi.mocked(setupEditorReset).mockReturnValue(disposeReset);
 });
 
 afterEach(() => {
@@ -55,23 +55,23 @@ describe('content startup', () => {
   it('checks whether to reset once per problem visit', async () => {
     history.replaceState({}, '', '/problemset/');
     await act(() => bootstrapContent(ctx));
-    vi.mocked(setupLeetcodeEditorReset).mockClear();
+    vi.mocked(setupEditorReset).mockClear();
     disposeReset.mockClear();
 
     history.pushState({}, '', '/problems/two-sum/description/');
     act(() => notifyMutation());
-    expect(setupLeetcodeEditorReset).toHaveBeenCalledTimes(1);
+    expect(setupEditorReset).toHaveBeenCalledTimes(1);
     expect(disposeReset).toHaveBeenCalledTimes(1);
 
     history.replaceState({}, '', '/problems/two-sum/');
     act(() => notifyMutation());
     act(() => notifyMutation());
-    expect(setupLeetcodeEditorReset).toHaveBeenCalledTimes(1);
+    expect(setupEditorReset).toHaveBeenCalledTimes(1);
     expect(disposeReset).toHaveBeenCalledTimes(1);
 
     history.pushState({}, '', '/problems/add-two-numbers/');
     act(() => notifyMutation());
-    expect(setupLeetcodeEditorReset).toHaveBeenCalledTimes(2);
+    expect(setupEditorReset).toHaveBeenCalledTimes(2);
     expect(disposeReset).toHaveBeenCalledTimes(2);
 
     act(() => ctx.notifyInvalidated());

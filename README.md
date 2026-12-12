@@ -2,7 +2,7 @@
   <img src="assets/promo/readme-banner.png" width="800" alt="LeetSRS — Spaced repetition for LeetCode. Know what to practice. And when to review." />
 </p>
 
-LeetSRS helps you remember what you learn on LeetCode through spaced repetition. Available for Chrome and Firefox. Solve a problem, rate your recall, and review it when it's due. LeetSRS adjusts your review schedule based on your ratings. Follow a roadmap such as Blind 75 or NeetCode 150 for help choosing what to solve next. Your data stays local by default, with optional GitHub sync across devices. It's free and open source, and no LeetSRS account is required to get started.
+LeetSRS helps you remember what you learn on LeetCode and NeetCode through spaced repetition. Available for Chrome and Firefox. Solve a problem, rate your recall, and review it when it's due. LeetSRS adjusts your review schedule based on your ratings. Follow a roadmap such as Blind 75 or NeetCode 150 for help choosing what to solve next. Your data stays local by default, with optional GitHub sync across devices. It's free and open source, and no LeetSRS account is required to get started.
 
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/odgfcigkohoimpeeooifjdglncggkgko"><img src="assets/promo/add-to-chrome.png" width="212" height="58" alt="Add LeetSRS to Chrome" /></a>
@@ -17,7 +17,7 @@ LeetSRS helps you remember what you learn on LeetCode through spaced repetition.
 ## Get started
 
 1. **Install LeetSRS** from the [Chrome Web Store](https://chromewebstore.google.com/detail/odgfcigkohoimpeeooifjdglncggkgko) or [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/leetsrs/) (Firefox 140 or newer).
-2. **Solve a problem.** Choose your own on LeetCode or follow a roadmap for suggestions.
+2. **Solve a problem.** Choose your own on LeetCode or NeetCode, or follow a roadmap for suggestions.
 3. **Rate your recall.** When your submission is accepted, the LeetSRS panel opens on the problem page. Choose **Again**, **Hard**, **Good**, or **Easy**, or press 1–4, to schedule your next review. Each rating shows when the problem will come back.
 4. **Return for review.** Open LeetSRS: **Home** shows problems that are due, one at a time, and you can rate them right there. **Calendar** shows the next four weeks of reviews.
 
@@ -26,6 +26,8 @@ LeetSRS uses your ratings and review history with the [FSRS spaced repetition al
 ## Roadmaps
 
 Choose **Blind 75**, **NeetCode 150**, **NeetCode 250**, **Grind 75**, or **LeetCode 热题 100**. Track your progress and see your next suggested problem while previously rated problems stay in your review schedule. You can also add problems outside a roadmap.
+
+Prefer NeetCode? Choose **neetcode.io** under **Settings → General → Preferred practice site**, and allow access to neetcode.io when your browser asks. Problems open on NeetCode when it has them, and ratings on either site share one review history.
 
 Set a daily limit for new problems, pause individual problems, and track your streaks.
 

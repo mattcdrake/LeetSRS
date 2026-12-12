@@ -1,11 +1,13 @@
 import { type ReactNode, useEffect, useState } from 'react';
 import { Button, ProgressBar } from 'react-aria-components';
 import { LuLock, LuRotateCcw, LuRoute } from 'react-icons/lu';
+import { isNeetcode } from '@/content/page-context';
 import { background } from '@/shared/background-service';
 import { formatDue } from '@/shared/due';
 import type { Translations } from '@/shared/i18n';
 import type { ProblemReference } from '@/shared/learning-document';
 import { getLeetcodeProblemUrl } from '@/shared/leetcode-links';
+import { getNeetcodeProblemUrl } from '@/shared/neetcode';
 import type { RoadmapProgressSummary } from '@/shared/roadmap';
 import { getProblemTitle } from '@/shared/ui/problem-title';
 
@@ -123,10 +125,11 @@ function NextProblemRow({ t, problem: { frontendId, domain }, saved, kind }: Pro
     );
   }
   const { problem, tile, Icon, meta } = row;
+  const neetcodeUrl = isNeetcode() || problem.preferNeetcode ? getNeetcodeProblemUrl(problem.frontendId) : undefined;
   return (
     <a
       className="flex items-center gap-2.5 rounded-lg px-2 py-[7px] text-fg no-underline hover:bg-row-hover focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus"
-      href={getLeetcodeProblemUrl(problem)}
+      href={neetcodeUrl ?? getLeetcodeProblemUrl(problem)}
       data-next={kind}
       aria-keyshortcuts={NEXT_SHORTCUTS[kind]}
     >
@@ -140,7 +143,7 @@ function NextProblemRow({ t, problem: { frontendId, domain }, saved, kind }: Pro
         </span>
         <span className="flex items-center gap-1 text-panel-meta text-fg-3">{meta}</span>
       </span>
-      {problem.isPaidOnly && (
+      {problem.isPaidOnly && !neetcodeUrl && (
         <LuLock className="size-3.5 shrink-0 text-fg-3" role="img" aria-label={t.roadmaps.paidOnly} />
       )}
       <span className="rating-kbd" aria-hidden="true">

@@ -52,7 +52,7 @@ export const settingsSchema = z.object({
   resetEditorOnReviewQueue: z.boolean({ error: 'Reset editor when due must be a boolean' }),
   openRatingAfterSolving: z.boolean(),
   language: languageSchema,
-  preferredLeetcodeSite: leetcodeDomainSchema,
+  preferredLeetcodeSite: leetcodeDomainSchema.or(z.literal('neetcode.io')),
 });
 export type Settings = z.infer<typeof settingsSchema>;
 export type Theme = Settings['theme'];

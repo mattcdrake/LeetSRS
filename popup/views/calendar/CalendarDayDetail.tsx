@@ -10,12 +10,12 @@ import { MetaItem } from '@/popup/components/MetaItem';
 import { ProblemLink } from '@/popup/components/ProblemLink';
 import { Tooltip } from '@/popup/components/Tooltip';
 import { useI18n } from '@/popup/contexts/I18nContext';
+import { useProblemLinks } from '@/popup/hooks/useProblemLinks';
 import { cardMetadataQueryOptions } from '@/popup/queries/cards';
 import { buttonInteraction, compactOutlineButton, problemRow } from '@/popup/styles';
 import type { CatalogProblem } from '@/shared/catalog';
 import { formatDue } from '@/shared/due';
 import type { Card } from '@/shared/learning-document';
-import { getLeetcodeProblemUrl } from '@/shared/leetcode-links';
 import type { ReviewCalendarDay } from '@/shared/review';
 import { getProblemTitle } from '@/shared/ui/problem-title';
 
@@ -30,6 +30,7 @@ interface CalendarDayDetailProps {
 export function CalendarDayDetail({ date, today, language, day, hasReviews }: CalendarDayDetailProps) {
   const t = useI18n();
   const cards = day?.cards ?? [];
+  const { getLink } = useProblemLinks();
   const { data: metadata, error, refetch } = useQuery(cardMetadataQueryOptions(cards));
   // Overdue cards only land on today; the markers match the day's overdue count.
   const overdueSince = date.compare(today) === 0 ? today.toDate(getLocalTimeZone()).getTime() : -Infinity;
@@ -81,6 +82,7 @@ export function CalendarDayDetail({ date, today, language, day, hasReviews }: Ca
             card={card}
             overdueSince={overdueSince}
             problem={metadata[card.frontendId]}
+            href={getLink(metadata[card.frontendId], card.domain).href}
           />
         ))}
       </ul>
@@ -139,7 +141,17 @@ function DayTitle({ date, today, language }: { date: CalendarDate; today: Calend
   );
 }
 
-function ProblemRow({ card, overdueSince, problem }: { card: Card; overdueSince: number; problem: CatalogProblem }) {
+function ProblemRow({
+  card,
+  overdueSince,
+  problem,
+  href,
+}: {
+  card: Card;
+  overdueSince: number;
+  problem: CatalogProblem;
+  href: string;
+}) {
   const t = useI18n();
   const title = getProblemTitle(problem, card.domain);
   let marker: ReactNode;
@@ -155,11 +167,7 @@ function ProblemRow({ card, overdueSince, problem }: { card: Card; overdueSince:
     <li className={problemRow}>
       <div className="min-w-0 flex-1">
         <div className="flex min-w-0 items-center gap-1 text-body leading-[18px]">
-          <ProblemLink
-            href={getLeetcodeProblemUrl({ domain: card.domain, slug: problem.slug })}
-            frontendId={card.frontendId}
-            title={title}
-          >
+          <ProblemLink href={href} frontendId={card.frontendId} title={title}>
             <LuArrowUpRight aria-hidden="true" className="size-3 shrink-0 text-tertiary" strokeWidth={2} />
           </ProblemLink>
         </div>

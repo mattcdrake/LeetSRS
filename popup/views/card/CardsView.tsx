@@ -3,6 +3,7 @@ import { LuLayers, LuRoute } from 'react-icons/lu';
 import { EmptyState } from '@/popup/components/EmptyState';
 import { NoMatches } from '@/popup/components/NoMatches';
 import { usePopupClock } from '@/popup/hooks/usePopupClock';
+import { useProblemLinks } from '@/popup/hooks/useProblemLinks';
 import { type CardWithProblem, useCardsQuery } from '@/popup/queries/cards';
 import { compactOutlineButton } from '@/popup/styles';
 import type { CardFilter } from '@/shared/card-filters';
@@ -24,11 +25,12 @@ export function CardsView({ onBrowseRoadmaps }: CardsViewProps) {
   const [filters, setFilters] = useState<CardFilter[]>([]);
   const [sort, setSort] = useState<CardSort>('due');
   const now = usePopupClock();
+  const { getLink } = useProblemLinks();
 
   const sortedCards = filterAndSortCards(cards, search, filters, now, sort);
   const renderCard = (card: CardWithProblem) => (
     <div key={card.frontendId} className="px-4">
-      <CardListItem card={card} now={now} />
+      <CardListItem card={card} now={now} link={getLink(card, card.domain)} />
     </div>
   );
 

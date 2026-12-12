@@ -17,7 +17,7 @@ export interface PopupDialogEntry {
 // Array order is display order. Replace the release entry for each new announcement.
 export const popupDialogRegistry: readonly PopupDialogEntry[] = [
   {
-    id: 'release-1.0',
+    id: 'release-1.9',
     loadEligibility: async () => true,
     Content: ReleaseAnnouncement,
   },

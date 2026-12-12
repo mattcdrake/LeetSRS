@@ -5,12 +5,12 @@ import { MetaItem } from '@/popup/components/MetaItem';
 import { ProblemLink } from '@/popup/components/ProblemLink';
 import { Tooltip } from '@/popup/components/Tooltip';
 import { useI18n } from '@/popup/contexts/I18nContext';
+import type { ProblemDestination } from '@/popup/hooks/useProblemLinks';
 import { buttonInteraction, menuItem, menuPopover, problemRow } from '@/popup/styles';
 import type { CatalogProblem } from '@/shared/catalog';
 import { formatDue } from '@/shared/due';
 import type { Card, ProblemReference } from '@/shared/learning-document';
 import type { LeetcodeDomain } from '@/shared/leetcode-domain';
-import { getLeetcodeProblemUrl } from '@/shared/leetcode-links';
 import { isReviewed } from '@/shared/roadmap';
 import { getProblemTitle } from '@/shared/ui/problem-title';
 
@@ -25,6 +25,7 @@ type ProblemState = 'notInSrs' | 'inSrs' | 'reviewed' | 'skipped';
 
 interface RoadmapProblemRowProps {
   problem: RoadmapProblem;
+  link: ProblemDestination | undefined;
   domain: LeetcodeDomain;
   now: number;
   isNext: boolean;
@@ -39,6 +40,7 @@ type RatingTarget = ProblemReference & { title: string };
 
 export function RoadmapProblemRow({
   problem,
+  link,
   domain,
   now,
   isNext,
@@ -73,12 +75,8 @@ export function RoadmapProblemRow({
       <div className="min-w-0 flex-1">
         <div className={`flex min-w-0 items-center gap-1 text-body leading-[18px] ${skipped ? 'text-secondary' : ''}`}>
           <span className="sr-only">{t.roadmaps.filters[state]}</span>
-          {metadata && available ? (
-            <ProblemLink
-              href={getLeetcodeProblemUrl({ domain, slug: metadata.slug })}
-              frontendId={frontendId}
-              title={title}
-            />
+          {link && available ? (
+            <ProblemLink href={link.href} frontendId={frontendId} title={title} />
           ) : (
             // Unavailable problems cannot be reached in the real extension, so a native tooltip suffices.
             <span className="flex min-w-0 items-center gap-1" title={metadata ? `${frontendId}. ${title}` : title}>
@@ -86,7 +84,7 @@ export function RoadmapProblemRow({
               <span className="truncate">{title}</span>
             </span>
           )}
-          {metadata?.isPaidOnly && (
+          {metadata?.isPaidOnly && link?.site !== 'NeetCode' && (
             <LuLock
               className="size-3 shrink-0 text-tertiary"
               strokeWidth={2}

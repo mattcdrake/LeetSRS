@@ -8,6 +8,7 @@ import { QueryState } from '@/popup/components/QueryState';
 import { RoadmapProgress } from '@/popup/components/RoadmapProgress';
 import { Tooltip } from '@/popup/components/Tooltip';
 import { useI18n } from '@/popup/contexts/I18nContext';
+import { useProblemLinks } from '@/popup/hooks/useProblemLinks';
 import { learningDocumentQueryOptions } from '@/popup/queries/learning-document';
 import {
   activeRoadmapQueryOptions,
@@ -15,9 +16,7 @@ import {
   roadmapsQueryOptions,
   useSkipRoadmapProblemMutation,
 } from '@/popup/queries/roadmaps';
-import { useSettingsQuery } from '@/popup/queries/settings';
 import { buttonInteraction, compactGhostButton } from '@/popup/styles';
-import { getLeetcodeProblemUrl } from '@/shared/leetcode-links';
 import {
   getRecommendableRoadmapProblemIds,
   pickRandomRoadmapProblemId,
@@ -50,8 +49,7 @@ export function RoadmapSection({ isQueueEmpty, onOpen }: { isQueueEmpty: boolean
 function ActiveRoadmap({ roadmap, isHero, onOpen }: { roadmap: Roadmap; isHero: boolean; onOpen: () => void }) {
   const t = useI18n();
   const { data: document } = useSuspenseQuery(learningDocumentQueryOptions);
-  const { data: settings } = useSettingsQuery();
-  const domain = settings.preferredLeetcodeSite;
+  const { domain, getLink, site } = useProblemLinks();
   const metadata = useQuery(roadmapMetadataQueryOptions(roadmap, domain));
   const skip = useSkipRoadmapProblemMutation();
   const summary = summarizeRoadmap(document, roadmapProblemIds(roadmap), document.roadmapSkips[roadmap.id]);
@@ -61,6 +59,7 @@ function ActiveRoadmap({ roadmap, isHero, onOpen }: { roadmap: Roadmap; isHero: 
   const isRandom = randomId !== null && ids.includes(randomId);
   const nextId = isRandom ? randomId : ids[0];
   const next = nextId ? metadata.data?.[nextId] : undefined;
+  const link = next && getLink(next);
   const canShuffle = ids.some((id) => id !== nextId);
   const { message, onSaved } = useProblemSaveFeedback();
 
@@ -104,7 +103,7 @@ function ActiveRoadmap({ roadmap, isHero, onOpen }: { roadmap: Roadmap; isHero: 
         <RoadmapProgress label={roadmap.name} summary={summary} className="mt-2" />
       </div>
       <QueryState query={metadata} loading={t.roadmaps.loading} error={t.roadmaps.detailLoadFailed} className="text-xs">
-        {next ? (
+        {next && link ? (
           <div
             className={`rounded-xl border border-current ${isHero ? 'bg-surface shadow-card p-4' : 'p-3 flex items-center gap-3'}`}
           >
@@ -127,7 +126,7 @@ function ActiveRoadmap({ roadmap, isHero, onOpen }: { roadmap: Roadmap; isHero: 
                 className={`flex items-start gap-1 rounded-sm hover:text-accent ${buttonInteraction} ${
                   isHero ? 'text-stat leading-[22px] font-semibold' : 'text-body font-medium'
                 }`}
-                href={getLeetcodeProblemUrl({ domain, slug: next.slug })}
+                href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${next.frontendId}. ${getProblemTitle(next, domain)}`}
@@ -136,7 +135,7 @@ function ActiveRoadmap({ roadmap, isHero, onOpen }: { roadmap: Roadmap; isHero: 
                   <span className="font-normal text-tertiary tabular-nums">{next.frontendId}.</span>{' '}
                   {getProblemTitle(next, domain)}
                 </span>
-                {next.isPaidOnly && (
+                {next.isPaidOnly && link.site === 'LeetCode' && (
                   <LuLock
                     className={`shrink-0 text-tertiary ${isHero ? 'size-3.5 mt-1' : 'size-3 mt-[3px]'}`}
                     role="img"
@@ -185,7 +184,7 @@ function ActiveRoadmap({ roadmap, isHero, onOpen }: { roadmap: Roadmap; isHero: 
             </div>
           </div>
         ) : (
-          <p className="text-xs text-secondary">{t.home.noNextProblem(domain)}</p>
+          <p className="text-xs text-secondary">{t.home.noNextProblem(site)}</p>
         )}
       </QueryState>
       {skip.isError && (

@@ -30,7 +30,7 @@ beforeEach(async () => {
   backgroundEntry.main();
   createServiceMock(background).reset().use(getRegisteredBackground());
   await background.addCard(buildProblem());
-  await writePopupDialogAcknowledgments({ 'release-1.0': true });
+  await writePopupDialogAcknowledgments({ 'release-1.9': true });
 });
 
 const openPopup = () => render(<PopupRoot queryClient={createPopupQueryClient()} />);
@@ -87,4 +87,61 @@ it('changes rendered navigation and Settings labels and restores the language on
   await screen.findByLabelText('设置');
   fireEvent.click(await screen.findByLabelText('设置'));
   expect(await screen.findByRole('button', { name: /简体中文/ })).toBeInTheDocument();
+});
+
+it('opens saved reviews on NeetCode after reopening and preserves their original site', async () => {
+  const view = openPopup();
+  fireEvent.click(await screen.findByLabelText('Settings'));
+  await select('Preferred practice site', 'neetcode.io');
+  await waitFor(async () => expect((await readLearningDocument()).settings.preferredLeetcodeSite).toBe('neetcode.io'));
+  view.unmount();
+
+  openPopup();
+  fireEvent.click(await screen.findByLabelText('Home'));
+  expect(await screen.findByRole('link', { name: 'Two Sum' })).toHaveAttribute(
+    'href',
+    'https://neetcode.io/problems/two-integer-sum/question'
+  );
+  fireEvent.click(screen.getByLabelText('Settings'));
+  await select('Preferred practice site', 'leetcode.com');
+  fireEvent.click(screen.getByLabelText('Home'));
+  await waitFor(() =>
+    expect(screen.getByRole('link', { name: 'Two Sum' })).toHaveAttribute(
+      'href',
+      'https://leetcode.com/problems/two-sum/description/'
+    )
+  );
+});
+
+it('uses one persistent reset switch for both practice sites', async () => {
+  const view = openPopup();
+  fireEvent.click(await screen.findByLabelText('Settings'));
+  const toggle = await screen.findByRole('switch', { name: 'Reset code when due' });
+  expect(toggle).toHaveAccessibleDescription(/LeetCode and NeetCode/);
+  expect(toggle).toHaveAttribute('aria-checked', 'false');
+  fireEvent.click(toggle);
+  await waitFor(async () => expect((await readLearningDocument()).settings.resetEditorOnReviewQueue).toBe(true));
+  view.unmount();
+
+  openPopup();
+  fireEvent.click(await screen.findByLabelText('Settings'));
+  await select('Preferred practice site', 'neetcode.io');
+  const shared = screen.getByRole('switch', { name: 'Reset code when due' });
+  await waitFor(() => expect(shared).toBeEnabled());
+  expect(shared).toHaveAttribute('aria-checked', 'true');
+  fireEvent.click(shared);
+  await waitFor(async () => expect((await readLearningDocument()).settings.resetEditorOnReviewQueue).toBe(false));
+});
+
+it.each([
+  [false, 'Enable NeetCode support'],
+  [true, 'Reload this NeetCode tab'],
+] as const)('explains a missing NeetCode button with site access %s', async (granted, message) => {
+  vi.spyOn(fakeBrowser.tabs, 'query').mockImplementation(async () => [
+    { id: 4, url: 'https://neetcode.io/problems/two-integer-sum/question' },
+  ]);
+  vi.spyOn(fakeBrowser.permissions, 'contains').mockImplementation(async () => granted);
+  vi.spyOn(fakeBrowser.tabs, 'sendMessage').mockRejectedValue(new Error('No receiving end'));
+  openPopup();
+  expect(await screen.findByText(new RegExp(message))).toBeInTheDocument();
 });

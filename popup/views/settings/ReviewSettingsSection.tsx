@@ -120,6 +120,7 @@ export function ReviewSettingsSection() {
           label={t.settings.editorReset.resetEditorOnReviewQueue}
           hint={t.settings.editorReset.hint}
           isSelected={settings.resetEditorOnReviewQueue}
+          isDisabled={updateSettingsMutation.isPending}
           onChange={(resetEditorOnReviewQueue) => updateSettingsMutation.mutate({ resetEditorOnReviewQueue })}
         />
         <SettingsSwitch

@@ -19,6 +19,11 @@ for (const area of ['local', 'sync', 'session', 'managed'] as const) {
 
 beforeEach(() => {
   vi.spyOn(browser.permissions.onAdded, 'addListener').mockImplementation(() => {});
+  vi.spyOn(browser.permissions, 'contains').mockImplementation(async () => false);
+  vi.spyOn(browser.permissions.onRemoved, 'addListener').mockImplementation(() => {});
+  vi.spyOn(browser.scripting, 'getRegisteredContentScripts').mockImplementation(async () => []);
+  vi.spyOn(browser.scripting, 'registerContentScripts').mockImplementation(async () => {});
+  vi.spyOn(browser.scripting, 'unregisterContentScripts').mockImplementation(async () => {});
   const fetchFromNetwork = globalThis.fetch;
   vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
     if (input === browser.runtime.getURL('/data/leetcode-catalog-v1.json')) {

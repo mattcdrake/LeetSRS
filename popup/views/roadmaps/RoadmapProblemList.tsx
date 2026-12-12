@@ -4,11 +4,12 @@ import { type SavedProblem, SaveProblemSheet, useSaveProblem } from '@/popup/com
 import { QueryState } from '@/popup/components/QueryState';
 import { useI18n } from '@/popup/contexts/I18nContext';
 import { usePopupClock } from '@/popup/hooks/usePopupClock';
+import { useProblemLinks } from '@/popup/hooks/useProblemLinks';
 import { learningDocumentQueryOptions } from '@/popup/queries/learning-document';
 import { roadmapMetadataQueryOptions, type useSkipRoadmapProblemMutation } from '@/popup/queries/roadmaps';
-import { useSettingsQuery } from '@/popup/queries/settings';
 import type { ProblemReference } from '@/shared/learning-document';
 import type { LeetcodeDomain } from '@/shared/leetcode-domain';
+import { matchesNeetcodeSearch } from '@/shared/neetcode';
 import { getNextRoadmapProblemId, isReviewed } from '@/shared/roadmap';
 import { getProblemTitle } from '@/shared/ui/problem-title';
 import { RoadmapGroup } from './RoadmapGroup';
@@ -37,7 +38,7 @@ export function matchesFilter(
 }
 
 function matchesSearch({ frontendId, metadata }: RoadmapProblem, query: string, domain: LeetcodeDomain): boolean {
-  if (!query || frontendId.includes(query)) {
+  if (!query || frontendId.includes(query) || matchesNeetcodeSearch(frontendId, query)) {
     return true;
   }
   if (!metadata) {
@@ -73,8 +74,7 @@ export function RoadmapProblemList({
 }: RoadmapProblemListProps) {
   const t = useI18n();
   const { data: document } = useSuspenseQuery(learningDocumentQueryOptions);
-  const { data: settings } = useSettingsQuery();
-  const domain = settings.preferredLeetcodeSite;
+  const { domain, getLink } = useProblemLinks();
   const metadata = useQuery(roadmapMetadataQueryOptions(roadmap, domain));
   const now = usePopupClock();
   const rating = useSaveProblem(onSaved);
@@ -134,6 +134,7 @@ export function RoadmapProblemList({
             <RoadmapProblemRow
               key={problem.frontendId}
               problem={problem}
+              link={problem.metadata && getLink(problem.metadata)}
               domain={domain}
               now={now}
               isNext={problem.frontendId === nextId}

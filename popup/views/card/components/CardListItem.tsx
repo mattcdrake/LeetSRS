@@ -6,6 +6,7 @@ import { Difficulty } from '@/popup/components/Difficulty';
 import { MetaItem } from '@/popup/components/MetaItem';
 import { NoteEditor } from '@/popup/components/notes/NoteEditor';
 import { Tooltip } from '@/popup/components/Tooltip';
+import type { ProblemDestination } from '@/popup/hooks/useProblemLinks';
 import { useTimedConfirmation } from '@/popup/hooks/useTimedConfirmation';
 import type { CardWithProblem } from '@/popup/queries/cards';
 import { usePauseCardMutation, useRemoveCardMutation } from '@/popup/queries/cards';
@@ -13,16 +14,16 @@ import { useSettingsQuery } from '@/popup/queries/settings';
 import { buttonInteraction, iconButton, textButton } from '@/popup/styles';
 import { localDaysUntil } from '@/shared/calendar';
 import { formatDue } from '@/shared/due';
-import { getLeetcodeProblemUrl } from '@/shared/leetcode-links';
 import { getProblemTitle } from '@/shared/ui/problem-title';
 import { useI18n } from '../../../contexts/I18nContext';
 
 interface CardListItemProps {
+  link: ProblemDestination;
   card: CardWithProblem;
   now: number;
 }
 
-export function CardListItem({ card, now }: CardListItemProps) {
+export function CardListItem({ card, now, link }: CardListItemProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const t = useI18n();
   const panelId = useId();
@@ -70,10 +71,10 @@ export function CardListItem({ card, now }: CardListItemProps) {
         </span>
       </Button>
       <Link
-        href={getLeetcodeProblemUrl(card)}
+        href={link.href}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={t.cardsView.openOnLeetcode(title)}
+        aria-label={t.cardsView.openProblem(title, link.site)}
         className={`size-8 -mr-1 shrink-0 rounded-md grid place-items-center text-tertiary duration-[120ms] hover:bg-tertiary hover:text-primary ${buttonInteraction}`}
       >
         <LuArrowUpRight aria-hidden="true" className="size-4" strokeWidth={1.75} />

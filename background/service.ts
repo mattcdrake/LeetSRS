@@ -31,7 +31,7 @@ import {
   setupGistSync,
   signOutGithub,
 } from '@/background/sync';
-import { catalogProblemSchema, getProblemBySlug } from '@/shared/catalog';
+import { catalogProblemSchema, getProblemBySlug, getProblemsByFrontendIds } from '@/shared/catalog';
 import { gistSetupSchema } from '@/shared/gist-sync';
 import {
   noteTextSchema,
@@ -70,10 +70,17 @@ export function createBackgroundService(ready: Promise<void>) {
     listGistDestinations: command(z.tuple([]), listGistDestinations),
     waitForInitialization: command(z.tuple([]), async () => {}),
     getProblem: command(
-      z.tuple([catalogProblemSchema.shape.slug, problemReferenceSchema.shape.domain]),
-      async (slug, domain) => {
-        const problem = await getProblemBySlug(slug, domain);
-        if (!problem) throw new Error(`Unknown problem: ${slug} on ${domain}`);
+      z.tuple([
+        z.union([catalogProblemSchema.shape.slug, z.object({ frontendId })]),
+        problemReferenceSchema.shape.domain,
+      ]),
+      async (key, domain) => {
+        const problem =
+          typeof key === 'string'
+            ? await getProblemBySlug(key, domain)
+            : (await getProblemsByFrontendIds([{ frontendId: key.frontendId, domain }]))[0];
+        if (!problem)
+          throw new Error(`Unknown problem: ${typeof key === 'string' ? key : key.frontendId} on ${domain}`);
         return problem;
       }
     ),

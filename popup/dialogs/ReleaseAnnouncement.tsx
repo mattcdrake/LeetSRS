@@ -1,6 +1,5 @@
 import { Button, Heading } from 'react-aria-components';
-import { FaGithub } from 'react-icons/fa6';
-import { LuArrowRight, LuCalendar, LuChevronDown, LuMap, LuSparkles, LuX } from 'react-icons/lu';
+import { LuArrowRight, LuSparkles, LuX } from 'react-icons/lu';
 import { useI18n } from '@/popup/contexts/I18nContext';
 import { primaryButton } from '@/popup/styles';
 import type { PopupDialogContentProps } from './registry';
@@ -31,41 +30,10 @@ export function ReleaseAnnouncement({ onDismiss, onNavigate }: PopupDialogConten
         </Button>
       </header>
 
-      <section className="mt-4 rounded-xl bg-accent-soft p-3.5">
-        <h3 className="flex items-center gap-2 text-body font-semibold">
-          <LuMap aria-hidden="true" className="h-4 w-4 shrink-0 text-brand" />
-          {t.roadmapsTitle}
-        </h3>
-        <p className="mt-1.5 text-xs leading-5 text-secondary">{t.roadmapsDescription}</p>
-      </section>
+      <p className="mt-4 rounded-xl bg-accent-soft p-3.5 text-xs leading-5 text-secondary">{t.description}</p>
 
-      <div className="my-3 space-y-3">
-        {[
-          { Icon: LuCalendar, title: t.calendarTitle, description: t.calendarDescription },
-          { Icon: FaGithub, title: t.syncTitle, description: t.syncDescription },
-        ].map(({ Icon, title, description }) => (
-          <section key={title} className="flex items-start gap-3">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-secondary">
-              <Icon aria-hidden="true" className="h-4 w-4" />
-            </span>
-            <div>
-              <h3 className="text-xs font-semibold">{title}</h3>
-              <p className="mt-1 text-xs leading-[18px] text-secondary">{description}</p>
-            </div>
-          </section>
-        ))}
-      </div>
-
-      <details className="group border-t border-current pt-3 text-xs text-secondary">
-        <summary className="flex cursor-pointer list-none items-center justify-between rounded font-medium focus-visible:outline-2">
-          {t.upgradeTitle}
-          <LuChevronDown aria-hidden="true" className="h-3.5 w-3.5 group-open:rotate-180" />
-        </summary>
-        <p className="mt-2 leading-5">{t.upgradeSync}</p>
-      </details>
-
-      <Button className={`mt-4 w-full ${primaryButton}`} onPress={() => onNavigate('roadmaps')}>
-        {t.tryRoadmaps}
+      <Button className={`mt-4 w-full ${primaryButton}`} onPress={() => onNavigate('settings')}>
+        {t.openSettings}
         <LuArrowRight aria-hidden="true" className="h-4 w-4" />
       </Button>
     </>

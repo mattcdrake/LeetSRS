@@ -3,13 +3,17 @@ import { useCallback } from 'react';
 import { browser } from 'wxt/browser';
 
 const LEETCODE_CN_ORIGIN = '*://*.leetcode.cn/*';
-const permissionQueryKey = ['capabilities', 'leetcode-cn'] as const;
 
 export function useLeetcodeCnCapability() {
+  return useSiteCapability(LEETCODE_CN_ORIGIN);
+}
+
+export function useSiteCapability(origin: string) {
+  const permissionQueryKey = ['capabilities', origin];
   const queryClient = useQueryClient();
   const permission = useQuery({
     queryKey: permissionQueryKey,
-    queryFn: () => browser.permissions.contains({ origins: [LEETCODE_CN_ORIGIN] }),
+    queryFn: () => browser.permissions.contains({ origins: [origin] }),
     refetchOnMount: 'always', // Permissions may change while the popup is closed.
   });
 
@@ -25,9 +29,9 @@ export function useLeetcodeCnCapability() {
   const { mutate } = requestMutation;
   const enable = useCallback(() => {
     // Start the request before React Query's asynchronous mutation lifecycle.
-    const request = browser.permissions.request({ origins: [LEETCODE_CN_ORIGIN] });
+    const request = browser.permissions.request({ origins: [origin] });
     return mutate(request);
-  }, [mutate]);
+  }, [mutate, origin]);
 
   return {
     granted: permission.data ?? null,
