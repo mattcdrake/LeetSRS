@@ -6,6 +6,7 @@ import {
 } from '@/background/legacy/learning-document-conversions';
 import { LEARNING_DOCUMENT_VERSION } from '@/shared/learning-document';
 import { createMockCard } from '@/test/utils/card-mocks';
+import { buildLearningDocument } from '@/test/utils/learning-document-mocks';
 
 // When adding a schema version, extend the unversioned input with the data the new
 // conversion reads and the expected document with what it produces.
@@ -53,7 +54,8 @@ it('converts an unversioned document through every schema version', () => {
       '2': { ...learning, frontendId: '2', domain: 'leetcode.cn' },
     },
     reviewActivity: { date: '2024-01-15', newCards: 3, streak: 9 },
-    settings: { theme: 'dark', language: 'en', resetEditorOnReviewQueue: true },
+    // LeetCode-only reset consent does not extend to NeetCode.
+    settings: { theme: 'dark', language: 'en', resetEditorWhenDue: false },
     // v12: roadmap state starts empty.
     activeRoadmapId: null,
     roadmapSkips: {},
@@ -62,4 +64,15 @@ it('converts an unversioned document through every schema version', () => {
   expect(convertLearningDocument({ ...structuredClone(data), dataUpdatedAt })).toEqual(expected);
   expect(parseLearningDocumentBackup(JSON.stringify({ exportDate: dataUpdatedAt, data }))).toEqual(expected);
   expect(convertLearningDocument(expected)).toEqual(expected);
+});
+
+it.each([
+  [{ resetEditorOnReviewQueue: true }, false],
+  [{ resetNeetcodeEditorOnReviewQueue: true }, false],
+  [{ resetEditorOnReviewQueue: true, resetNeetcodeEditorOnReviewQueue: false }, false],
+  [{ resetEditorOnReviewQueue: true, resetNeetcodeEditorOnReviewQueue: true }, true],
+] as const)('merges old reset preferences %o without extending access to another editor', (settings, enabled) => {
+  const converted = convertLearningDocument({ ...buildLearningDocument(), settings });
+  expect(converted.settings).toEqual({ resetEditorWhenDue: enabled });
+  expect(convertLearningDocument(converted)).toEqual(converted);
 });

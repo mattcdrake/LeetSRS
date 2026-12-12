@@ -49,13 +49,28 @@ function boundedWholeNumber(label: string, bounds: { min: number; max: number })
 export const settingsSchema = z.object({
   maxNewCardsPerDay: boundedWholeNumber('Max new cards per day', SETTINGS_CONSTRAINTS.maxNewCardsPerDay),
   theme: z.enum(['system', 'light', 'dark'], { error: 'Theme must be "system", "light", or "dark"' }),
-  resetEditorOnReviewQueue: z.boolean({ error: 'Reset editor when due must be a boolean' }),
+  resetEditorWhenDue: z.boolean({ error: 'Reset editor when due must be a boolean' }),
   openRatingAfterSolving: z.boolean(),
   language: languageSchema,
-  preferredLeetcodeSite: leetcodeDomainSchema,
+  preferredLeetcodeSite: leetcodeDomainSchema.or(z.literal('neetcode.io')),
 });
 export type Settings = z.infer<typeof settingsSchema>;
 export type Theme = Settings['theme'];
+
+// A site-specific opt-in must not start replacing drafts on the other site.
+// Normalize old local data, imports and synced settings to one preference.
+export const storedSettingsSchema = settingsSchema
+  .partial()
+  .extend({
+    resetEditorOnReviewQueue: z.boolean().optional(),
+    resetNeetcodeEditorOnReviewQueue: z.boolean().optional(),
+  })
+  .transform(({ resetEditorOnReviewQueue, resetNeetcodeEditorOnReviewQueue, ...settings }) => {
+    if (resetEditorOnReviewQueue !== undefined || resetNeetcodeEditorOnReviewQueue !== undefined) {
+      settings.resetEditorWhenDue ??= resetEditorOnReviewQueue === true && resetNeetcodeEditorOnReviewQueue === true;
+    }
+    return settings;
+  });
 
 // Language defaults are resolved from browser preferences by the caller.
 export const DEFAULT_SETTINGS = {
@@ -63,7 +78,7 @@ export const DEFAULT_SETTINGS = {
   theme: 'system',
   preferredLeetcodeSite: 'leetcode.com',
   openRatingAfterSolving: true,
-  resetEditorOnReviewQueue: false,
+  resetEditorWhenDue: false,
 } satisfies Omit<Settings, 'language'>;
 
 const SETTING_KEYS = settingsSchema.keyof().options;

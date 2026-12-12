@@ -4,7 +4,7 @@ import { storage } from '#imports';
 import { background } from '@/shared/background-service';
 import { leetcodeDomainSchema } from '@/shared/leetcode-domain';
 import { roadmapIdSchema, roadmapSkipsSchema } from '@/shared/roadmap';
-import { settingsSchema } from '@/shared/settings';
+import { storedSettingsSchema } from '@/shared/settings';
 
 export const ratingSchema = z.literal([Rating.Again, Rating.Hard, Rating.Good, Rating.Easy]) satisfies z.ZodType<Grade>;
 
@@ -81,7 +81,7 @@ export const learningDocumentSchema = z
       .optional(),
     cards: z.record(z.string(), cardSchema),
     reviewActivity: reviewActivitySchema.nullable(),
-    settings: settingsSchema.partial(),
+    settings: storedSettingsSchema,
     activeRoadmapId: roadmapIdSchema.nullable(),
     roadmapSkips: roadmapSkipsSchema,
   })

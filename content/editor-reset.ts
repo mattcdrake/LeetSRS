@@ -1,7 +1,8 @@
 import { getCurrentProblem } from '@/content/current-problem';
-import { getCurrentProblemSlug } from '@/content/page-context';
+import { getCurrentProblemSlug, isNeetcode } from '@/content/page-context';
 import { isDue } from '@/shared/calendar';
 import { findCard, readLearningDocument } from '@/shared/learning-document';
+import { getNeetcodeFrontendId } from '@/shared/neetcode';
 import { resolveLearningDocumentSettings } from '@/shared/settings';
 
 const CONTROL_POLL_MS = 50;
@@ -12,9 +13,13 @@ const CLICKABLE_SELECTOR = 'button, [role="button"]';
 const MODAL_SELECTOR = '[role="dialog"][aria-modal="true"], [role="alertdialog"]';
 const CONFIRM_LABELS = ['confirm', '确认', '确定'];
 
-export function setupLeetcodeEditorReset(onResetConfirmed: () => void): () => void {
+export function setupEditorReset(onResetConfirmed: () => void): () => void {
   const problemSlug = getCurrentProblemSlug();
-  if (!problemSlug) return () => {};
+  const neetcode = isNeetcode();
+  const onQuestion = () =>
+    window.location.pathname === `/problems/${problemSlug}/question` ||
+    window.location.pathname === `/problems/${problemSlug}/question/`;
+  if (!problemSlug || (neetcode && (!getNeetcodeFrontendId(problemSlug) || !onQuestion()))) return () => {};
 
   const origin = window.location.origin;
 
@@ -22,9 +27,14 @@ export function setupLeetcodeEditorReset(onResetConfirmed: () => void): () => vo
   let timerId: number | undefined;
   let controlStartedAt = 0;
 
-  const isActive = () => active && window.location.origin === origin && getCurrentProblemSlug() === problemSlug;
+  const isActive = () =>
+    active &&
+    window.location.origin === origin &&
+    getCurrentProblemSlug() === problemSlug &&
+    (!neetcode || onQuestion());
   const finish = () => {
     active = false;
+    if (neetcode) document.removeEventListener('beforeinput', finish, true);
     if (timerId !== undefined) {
       window.clearTimeout(timerId);
       timerId = undefined;
@@ -40,7 +50,7 @@ export function setupLeetcodeEditorReset(onResetConfirmed: () => void): () => vo
       return;
     }
 
-    const resetButton = findResetButton();
+    const resetButton = neetcode ? findNeetcodeResetButton(problemSlug) : findResetButton();
     if (!resetButton) {
       if (Date.now() - controlStartedAt >= CONTROL_TIMEOUT_MS) {
         finish();
@@ -50,7 +60,7 @@ export function setupLeetcodeEditorReset(onResetConfirmed: () => void): () => vo
       return;
     }
 
-    const openDialogs = new Set(findModals());
+    const openDialogs = new Set(findModals(neetcode));
     if (!isActive()) {
       finish();
       return;
@@ -65,7 +75,7 @@ export function setupLeetcodeEditorReset(onResetConfirmed: () => void): () => vo
         return;
       }
 
-      const confirmButton = findConfirmButton(openDialogs);
+      const confirmButton = findConfirmButton(openDialogs, neetcode);
       if (confirmButton) {
         if (!isActive()) {
           finish();
@@ -90,21 +100,34 @@ export function setupLeetcodeEditorReset(onResetConfirmed: () => void): () => vo
 
   async function resetIfDue() {
     const document = await readLearningDocument();
-    if (!isActive() || !resolveLearningDocumentSettings(document).resetEditorOnReviewQueue) return;
+    const settings = resolveLearningDocumentSettings(document);
+    if (!isActive() || !settings.resetEditorWhenDue) return finish();
 
     const problem = await getCurrentProblem();
     const card = findCard(document, problem.frontendId);
-    if (!isActive() || !card || card.paused || !isDue(card.fsrs.due, new Date())) return;
+    if (!isActive() || !card || card.paused || !isDue(card.fsrs.due, new Date())) return finish();
 
     controlStartedAt = Date.now();
     waitForResetControl();
   }
 
+  // Never replace a draft started while the editor or the card was loading.
+  if (neetcode) document.addEventListener('beforeinput', finish, true);
   void resetIfDue().catch((error: unknown) => {
     finish();
     console.error('Could not reset editor:', error);
   });
   return finish;
+}
+
+function findNeetcodeResetButton(slug: string): HTMLElement | null {
+  // NeetCode updates the URL before replacing the previous problem's editor.
+  if (!document.querySelector(`a[href="/problems/${slug}/question"]`)) return null;
+  const button = document.querySelector<HTMLButtonElement>(
+    '.editor-toolbar button[data-tooltip="Reset Code"]:not(:disabled)'
+  );
+  if (!button || button.closest('[inert]') || document.querySelector('app-modal .dialog-open')) return null;
+  return button;
 }
 
 function findResetButton(): HTMLElement | null {
@@ -115,10 +138,24 @@ function findResetButton(): HTMLElement | null {
   return null;
 }
 
-function findConfirmButton(openDialogs: Set<Element>): HTMLElement | null {
-  for (const modal of findModals()) {
+function findConfirmButton(openDialogs: Set<Element>, neetcode: boolean): HTMLElement | null {
+  for (const modal of findModals(neetcode)) {
     if (openDialogs.has(modal)) continue;
 
+    if (neetcode) {
+      const title = document.querySelector('h1.problem-title')?.textContent?.trim();
+      if (
+        !title ||
+        modal.querySelector('h1')?.textContent?.trim() !== 'Reset Code' ||
+        modal.querySelector('strong')?.textContent?.trim() !== title
+      )
+        continue;
+      return (
+        Array.from(modal.querySelectorAll<HTMLButtonElement>('footer button:not(:disabled)')).find(
+          (button) => button.textContent?.trim() === 'Reset'
+        ) ?? null
+      );
+    }
     const button = Array.from(modal.querySelectorAll('button')).find((candidate) =>
       CONFIRM_LABELS.includes(candidate.textContent?.trim().toLowerCase() ?? '')
     );
@@ -127,6 +164,9 @@ function findConfirmButton(openDialogs: Set<Element>): HTMLElement | null {
   return null;
 }
 
-function findModals(): NodeListOf<Element> {
-  return document.querySelectorAll(MODAL_SELECTOR);
+function findModals(neetcode: boolean): NodeListOf<Element> {
+  // NeetCode keeps closed dialogs in the DOM, including its history deletion dialog.
+  return document.querySelectorAll(
+    neetcode ? 'app-modal[confirmtext="Reset"] .dialog-open [role="dialog"]' : MODAL_SELECTOR
+  );
 }

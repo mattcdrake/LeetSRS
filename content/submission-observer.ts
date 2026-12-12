@@ -1,6 +1,7 @@
-import { getCurrentProblemSlug } from './page-context';
+import { getCurrentProblemSlug, isNeetcode } from './page-context';
 
 export const ACCEPTED_SUBMISSION_MESSAGE = 'leetsrs:accepted-submission';
+const NEETCODE_SUBMIT_PATH = '/api/executeCodeFunctionHttp';
 const SUBMISSION_URL = /\/(submit|check)\/?(?:\?|$)/;
 interface AcceptedSubmission {
   slug: string;
@@ -10,10 +11,20 @@ interface AcceptedSubmission {
 // Runs in the page world so both fetch and XHR responses are observable. Only
 // results paired with a new submit request can open the isolated content UI.
 export function observeSubmissions(onAccepted: (submission: AcceptedSubmission) => void): () => void {
+  const neetcode = isNeetcode();
+  let acceptedCount = 0;
   const pending = new Map<string, string>();
   let active = true;
   let navigation = 0;
   let currentSlug = getCurrentProblemSlug();
+
+  function shouldInspect(url: string, method: string) {
+    if (!neetcode) return SUBMISSION_URL.test(url);
+    if (method.toUpperCase() !== 'POST' || !url.includes(NEETCODE_SUBMIT_PATH)) return false;
+    const target = new URL(url, window.location.href);
+    return target.origin === window.location.origin && target.pathname === NEETCODE_SUBMIT_PATH;
+  }
+
   const onNavigate = () => {
     const slug = getCurrentProblemSlug();
     if (slug !== currentSlug) {
@@ -52,6 +63,16 @@ export function observeSubmissions(onAccepted: (submission: AcceptedSubmission) 
       data === null
     )
       return;
+    if (neetcode) {
+      // Submit returns a single verdict. Run and submission history use different endpoints.
+      const result = 'data' in data && data.data;
+      const status = result && typeof result === 'object' && 'status' in result && result.status;
+      if (status && typeof status === 'object' && 'description' in status && status.description === 'Accepted') {
+        // NeetCode has no polling ID. Each completed POST is one distinct attempt.
+        onAccepted({ slug, submissionId: String(++acceptedCount) });
+      }
+      return;
+    }
     const url = new URL(rawUrl, window.location.href);
     if (url.origin !== window.location.origin) return;
     const submitSlug = url.pathname.match(/^\/problems\/([^/]+)\/submit\/?$/)?.[1];
@@ -76,7 +97,7 @@ export function observeSubmissions(onAccepted: (submission: AcceptedSubmission) 
     const slug = getCurrentProblemSlug();
     const startedNavigation = navigation;
     const response = await originalFetch.call(window, input, init);
-    if (SUBMISSION_URL.test(url)) {
+    if (shouldInspect(url, method) && (!neetcode || response.ok)) {
       void response
         .clone()
         .json()
@@ -98,10 +119,11 @@ export function observeSubmissions(onAccepted: (submission: AcceptedSubmission) 
   };
   const send: typeof originalSend = function (this: XMLHttpRequest, body) {
     const request = requests.get(this);
-    if (request && SUBMISSION_URL.test(request.url)) {
+    if (request && shouldInspect(request.url, request.method)) {
       this.addEventListener(
         'load',
         () => {
+          if (neetcode && (this.status < 200 || this.status >= 300)) return;
           try {
             const data: unknown = this.responseType === 'json' ? this.response : JSON.parse(this.responseText);
             inspect(request.url, request.method, request.slug, request.navigation, data);

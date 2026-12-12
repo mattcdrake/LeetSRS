@@ -10,7 +10,7 @@ import {
   summarizeRoadmap,
 } from '@/shared/roadmap';
 
-export type NextProblem = CatalogProblem & { domain: LeetcodeDomain };
+export type NextProblem = CatalogProblem & { domain: LeetcodeDomain; preferNeetcode: boolean };
 interface NextReview {
   problem: NextProblem;
   due: number;
@@ -30,7 +30,15 @@ export async function getNextReview(current: ProblemReference): Promise<NextRevi
   if (!next) return null;
   const [problem] = await getProblemsByFrontendIds([next]);
   if (!problem) throw new Error(`Unknown problem: ${next.frontendId} on ${next.domain}`);
-  return { problem: { ...problem, domain: next.domain }, due: next.fsrs.due, remaining: queue.length - 1 };
+  return {
+    problem: {
+      ...problem,
+      domain: next.domain,
+      preferNeetcode: document.settings.preferredLeetcodeSite === 'neetcode.io',
+    },
+    due: next.fsrs.due,
+    remaining: queue.length - 1,
+  };
 }
 
 export async function getNextRoadmapProblem(current: ProblemReference): Promise<NextRoadmapProblem | null> {
@@ -45,7 +53,13 @@ export async function getNextRoadmapProblem(current: ProblemReference): Promise<
   const problem = nextId ? metadata[nextId] : undefined;
   return {
     name: roadmap.name,
-    problem: problem ? { ...problem, domain: current.domain } : null,
+    problem: problem
+      ? {
+          ...problem,
+          domain: current.domain,
+          preferNeetcode: document.settings.preferredLeetcodeSite === 'neetcode.io',
+        }
+      : null,
     progress: summarizeRoadmap(document, ids, document.roadmapSkips[roadmap.id]),
   };
 }

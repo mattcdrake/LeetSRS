@@ -251,3 +251,25 @@ it('adds a roadmap problem without rating and undoes the add', async () => {
   expect((await readLearningDocument()).cards['1']).toBeUndefined();
   expect(screen.getByRole('status')).toBeEmptyDOMElement();
 });
+
+it('uses NeetCode question links and falls back to LeetCode for unmapped roadmap problems', async () => {
+  await background.updateSettings({ preferredLeetcodeSite: 'neetcode.io' });
+  await background.setActiveRoadmap('grind-75');
+  openPopup();
+  const twoSum = 'https://neetcode.io/problems/two-integer-sum/question';
+  expect(await screen.findByRole('link', { name: '1. Two Sum' })).toHaveAttribute('href', twoSum);
+  fireEvent.click(screen.getByLabelText('Roadmaps'));
+  expect(await screen.findByRole('link', { name: '1. Two Sum' })).toHaveAttribute('href', twoSum);
+  fireEvent.click(screen.getByRole('button', { name: /Week 2/ }));
+  expect(screen.getByRole('link', { name: '278. First Bad Version' })).toHaveAttribute(
+    'href',
+    'https://leetcode.com/problems/first-bad-version/description/'
+  );
+  fireEvent.change(screen.getByRole('textbox', { name: 'Search roadmap problems' }), { target: { value: twoSum } });
+  expect(screen.queryByRole('link', { name: '278. First Bad Version' })).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Add Two Sum to SRS' }));
+  await screen.findByText('Two Sum · Added to SRS');
+  expect((await readLearningDocument()).cards['1'].domain).toBe('leetcode.com');
+  fireEvent.click(screen.getByLabelText('Cards'));
+  expect(await screen.findByRole('link', { name: 'Open Two Sum on NeetCode' })).toHaveAttribute('href', twoSum);
+});

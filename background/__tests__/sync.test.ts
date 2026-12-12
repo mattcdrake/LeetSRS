@@ -46,7 +46,7 @@ describe('whole-document Gist sync', () => {
   it('downloads existing history on first connection after changing a fresh browser setting', async () => {
     await resetAllData();
     await seedGithubAuthorization();
-    await updateSettings({ resetEditorOnReviewQueue: false });
+    await updateSettings({ resetEditorWhenDue: false });
     expect((await readLearningDocument()).dataUpdatedAt).toBe(now);
     const remote = buildLearningDocument({
       cards: { '1': createMockCard(2) },

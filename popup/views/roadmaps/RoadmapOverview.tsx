@@ -7,11 +7,10 @@ import { ProblemLink } from '@/popup/components/ProblemLink';
 import { RoadmapProgress } from '@/popup/components/RoadmapProgress';
 import { Tooltip } from '@/popup/components/Tooltip';
 import { useI18n } from '@/popup/contexts/I18nContext';
+import { useProblemLinks } from '@/popup/hooks/useProblemLinks';
 import { learningDocumentQueryOptions } from '@/popup/queries/learning-document';
 import { roadmapMetadataQueryOptions } from '@/popup/queries/roadmaps';
-import { useSettingsQuery } from '@/popup/queries/settings';
 import { buttonInteraction, compactOutlineButton } from '@/popup/styles';
-import { getLeetcodeProblemUrl } from '@/shared/leetcode-links';
 import { getNextRoadmapProblemId, type Roadmap, type RoadmapId, type RoadmapProgressSummary } from '@/shared/roadmap';
 import { getProblemTitle } from '@/shared/ui/problem-title';
 import { useOpenRandomProblem } from './useOpenRandomProblem';
@@ -133,8 +132,7 @@ function RoadmapItem({ roadmap, onOpen }: { roadmap: RoadmapSummary; onOpen: () 
 function NextProblem({ roadmap }: { roadmap: Roadmap }) {
   const t = useI18n();
   const { data: document } = useSuspenseQuery(learningDocumentQueryOptions);
-  const { data: settings } = useSettingsQuery();
-  const domain = settings.preferredLeetcodeSite;
+  const { domain, getLink } = useProblemLinks();
   const metadata = useQuery(roadmapMetadataQueryOptions(roadmap, domain));
   const nextId = getNextRoadmapProblemId(roadmap, document, metadata.data, domain);
   const next = nextId ? metadata.data?.[nextId] : undefined;
@@ -144,11 +142,7 @@ function NextProblem({ roadmap }: { roadmap: Roadmap }) {
   return (
     <div className="flex items-center gap-2 border-t border-current py-1 pl-3.5 pr-1.5 text-xs">
       <span className="shrink-0 text-tertiary">{t.roadmaps.next}</span>
-      <ProblemLink
-        href={getLeetcodeProblemUrl({ domain, slug: next.slug })}
-        frontendId={next.frontendId}
-        title={getProblemTitle(next, domain)}
-      >
+      <ProblemLink href={getLink(next).href} frontendId={next.frontendId} title={getProblemTitle(next, domain)}>
         <LuArrowUpRight aria-hidden="true" className="size-3 shrink-0 text-tertiary" strokeWidth={2} />
       </ProblemLink>
       <span className="ml-auto shrink-0">

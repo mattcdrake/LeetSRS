@@ -7,7 +7,7 @@ import { activeRoadmapQueryOptions } from '@/popup/queries/roadmaps';
 import { buttonInteraction, primaryButton } from '@/popup/styles';
 import type { RoadmapId } from '@/shared/roadmap';
 import { LeetSRSLogo } from '@/shared/ui/LeetSRSLogo';
-import { LeetcodeCnBanner } from '../../components/LeetcodeCnBanner';
+import { SiteAccessBanner } from '../../components/SiteAccessBanner';
 import { ViewLayout } from '../../components/ViewLayout';
 import { ReviewQueue } from './ReviewQueue';
 import { RoadmapSection } from './RoadmapSection';
@@ -54,7 +54,7 @@ export function HomeView({ onOpenRoadmap }: { onOpenRoadmap: (id: RoadmapId | nu
   const isFresh = activeRoadmapId === null && Object.keys(document.cards).length === 0;
   return (
     <ViewLayout headerContent={<StatsBar />}>
-      <LeetcodeCnBanner />
+      <SiteAccessBanner />
       <div className="flex flex-col gap-5">
         <ReviewQueue emptyContent={isFresh ? <FreshStart onChooseRoadmap={() => onOpenRoadmap(null)} /> : undefined} />
         <RoadmapSection isQueueEmpty={isQueueEmpty} onOpen={onOpenRoadmap} />

@@ -205,7 +205,7 @@ it('exports the current complete snapshot, preserving its timestamp and excludin
   const document = buildLearningDocument({
     cards: { '1': createMockCard(State.Review, { frontendId: '1', paused: true, note: 'Keep this note' }) },
     reviewActivity: { date: '2024-01-01', newCards: 0, streak: 1 },
-    settings: { theme: 'dark', maxNewCardsPerDay: 7, resetEditorOnReviewQueue: true },
+    settings: { theme: 'dark', maxNewCardsPerDay: 7, resetEditorWhenDue: true },
     dataUpdatedAt: '2024-01-15T10:00:00.000Z',
   });
   await replaceLearningDocument(document);
