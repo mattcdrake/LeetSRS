@@ -2,7 +2,7 @@
   <img src="assets/promo/readme-banner.png" width="800" alt="LeetSRS — Spaced repetition for LeetCode. Know what to practice. And when to review." />
 </p>
 
-LeetSRS helps you remember what you learn on LeetCode through spaced repetition. Available for Chrome and Firefox. Solve a problem, rate your recall, and review it when it's due. LeetSRS adjusts your review schedule based on your ratings. Follow a roadmap such as Blind 75 or NeetCode 150 for help choosing what to solve next. Your data stays local by default, with optional GitHub sync across devices. It's free and open source, and no LeetSRS account is required to get started.
+LeetSRS helps you remember what you learn on LeetCode and NeetCode through spaced repetition. Available for Chrome and Firefox. Solve a problem, rate your recall, and review it when it's due. LeetSRS adjusts your review schedule based on your ratings. Follow a roadmap such as Blind 75 or NeetCode 150 for help choosing what to solve next. Your data stays local by default, with optional GitHub sync across devices. It's free and open source, and no LeetSRS account is required to get started.
 
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/odgfcigkohoimpeeooifjdglncggkgko"><img src="assets/promo/add-to-chrome.png" width="212" height="58" alt="Add LeetSRS to Chrome" /></a>
@@ -17,7 +17,7 @@ LeetSRS helps you remember what you learn on LeetCode through spaced repetition.
 ## Get started
 
 1. **Install LeetSRS** from the [Chrome Web Store](https://chromewebstore.google.com/detail/odgfcigkohoimpeeooifjdglncggkgko) or [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/leetsrs/) (Firefox 140 or newer).
-2. **Solve a problem.** Choose your own on LeetCode or follow a roadmap for suggestions.
+2. **Solve a problem.** Choose your own on LeetCode or NeetCode, or follow a roadmap for suggestions.
 3. **Rate your recall.** When your submission is accepted, the LeetSRS panel opens on the problem page. Choose **Again**, **Hard**, **Good**, or **Easy**, or press 1–4, to schedule your next review. Each rating shows when the problem will come back.
 4. **Return for review.** Open LeetSRS: **Home** shows problems that are due, one at a time, and you can rate them right there. **Calendar** shows the next four weeks of reviews.
 
@@ -27,13 +27,7 @@ LeetSRS uses your ratings and review history with the [FSRS spaced repetition al
 
 Choose **Blind 75**, **NeetCode 150**, **NeetCode 250**, **Grind 75**, or **LeetCode 热题 100**. Track your progress and see your next suggested problem while previously rated problems stay in your review schedule. You can also add problems outside a roadmap.
 
-To open problems on NeetCode, choose **Settings → General → Preferred practice site → neetcode.io**. The popup opens matching questions on NeetCode and uses LeetCode for the rest. You can search **Cards** and **Roadmaps** by NeetCode question URL or slug. Allow LeetSRS to run on `https://neetcode.io` in your browser and reload any open NeetCode tabs.
-
-On supported NeetCode problems, an accepted submission opens the same rating panel as LeetCode. Running test cases does not trigger it. You can turn off **Open rating panel after solving** and still use the LeetSRS button next to **Submit**. Ratings on both sites count toward the same review history.
-
-If a button is missing, open **Home** in the extension on that question. LeetSRS checks the current tab for site access, a stale page, or an unmatched question. After a LeetCode fallback, **Up next** returns to NeetCode when your next problem is available there and NeetCode is your preferred site.
-
-**Settings → Reviews → Reset code when due** applies to both LeetCode and NeetCode. It is off by default. Turning it on replaces saved code with starter code when you open a due question. Back up drafts you want to keep. Opening a NeetCode submission history or solution directly does not trigger a reset.
+Prefer NeetCode? Choose **neetcode.io** under **Settings → General → Preferred practice site**, and allow access to neetcode.io when your browser asks. Problems open on NeetCode when it has them, and ratings on either site share one review history.
 
 Set a daily limit for new problems, pause individual problems, and track your streaks.
 
