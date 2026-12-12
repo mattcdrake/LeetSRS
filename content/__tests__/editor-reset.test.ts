@@ -34,6 +34,40 @@ function attachDialog(resetButton: HTMLElement, dialog: Element, delayMs = 0): v
   });
 }
 
+const TEMPLATE = 'class Solution { }';
+const SOLUTION = 'class Solution { return answer; }';
+
+function renderEditor(code: string) {
+  const container = document.createElement('div');
+  container.innerHTML = '<div class="monaco-editor"><div class="view-lines"></div></div>';
+  document.body.appendChild(container);
+  const lines = requireDefined(container.querySelector('.view-lines'));
+  lines.textContent = code;
+  return {
+    read: () => lines.textContent,
+    write: (next: string) => {
+      lines.textContent = next;
+    },
+  };
+}
+
+// Like LeetCode, reset opens a confirm dialog, and confirming closes it and loads the template.
+function renderLeetcodeReset(editor: ReturnType<typeof renderEditor>): HTMLElement {
+  const resetButton = renderResetButton();
+  resetButton.addEventListener('click', () => {
+    const { dialog } = createDialog();
+    const confirm = requireDefined(
+      Array.from(dialog.querySelectorAll('button')).find((button) => button.textContent === 'Confirm')
+    );
+    confirm.addEventListener('click', () => {
+      dialog.remove();
+      editor.write(TEMPLATE);
+    });
+    document.body.appendChild(dialog);
+  });
+  return resetButton;
+}
+
 describe('setupLeetcodeEditorReset', () => {
   let dispose: (() => void) | undefined;
   const onResetConfirmed = vi.fn();
@@ -177,6 +211,79 @@ describe('setupLeetcodeEditorReset', () => {
 
     expect(dialog.clicks[1]).not.toHaveBeenCalled();
     expect(onResetConfirmed).not.toHaveBeenCalled();
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('waits for LeetCode to load the saved solution before resetting it', async () => {
+    const editor = renderEditor(TEMPLATE);
+    const resetClick = vi.spyOn(renderLeetcodeReset(editor), 'click');
+    dispose = setupLeetcodeEditorReset(onResetConfirmed);
+
+    await vi.advanceTimersByTimeAsync(300);
+    editor.write(SOLUTION);
+    await vi.advanceTimersByTimeAsync(500);
+    expect(resetClick).not.toHaveBeenCalled();
+
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(resetClick).toHaveBeenCalledOnce();
+    expect(editor.read()).toBe(TEMPLATE);
+    expect(onResetConfirmed).toHaveBeenCalledOnce();
+
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(resetClick).toHaveBeenCalledOnce();
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('resets again when LeetCode restores the saved solution after the reset', async () => {
+    const editor = renderEditor(TEMPLATE);
+    const resetClick = vi.spyOn(renderLeetcodeReset(editor), 'click');
+    dispose = setupLeetcodeEditorReset(onResetConfirmed);
+
+    await vi.advanceTimersByTimeAsync(1100);
+    expect(resetClick).toHaveBeenCalledOnce();
+    await vi.advanceTimersByTimeAsync(900);
+    editor.write(SOLUTION);
+
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(resetClick).toHaveBeenCalledTimes(2);
+    expect(editor.read()).toBe(TEMPLATE);
+    expect(onResetConfirmed).toHaveBeenCalledOnce();
+
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(resetClick).toHaveBeenCalledTimes(2);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('keeps code the user starts typing before the reset', async () => {
+    const editor = renderEditor(SOLUTION);
+    const resetClick = vi.spyOn(renderLeetcodeReset(editor), 'click');
+    dispose = setupLeetcodeEditorReset(onResetConfirmed);
+
+    await vi.advanceTimersByTimeAsync(500);
+    requireDefined(document.querySelector('.view-lines')).dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'a', bubbles: true })
+    );
+    editor.write(`${SOLUTION} a`);
+
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(resetClick).not.toHaveBeenCalled();
+    expect(editor.read()).toBe(`${SOLUTION} a`);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('keeps code the user types after the reset', async () => {
+    const editor = renderEditor(TEMPLATE);
+    const resetClick = vi.spyOn(renderLeetcodeReset(editor), 'click');
+    dispose = setupLeetcodeEditorReset(onResetConfirmed);
+
+    await vi.advanceTimersByTimeAsync(1500);
+    expect(resetClick).toHaveBeenCalledOnce();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'a' }));
+    editor.write('class Solution { a }');
+
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(resetClick).toHaveBeenCalledOnce();
+    expect(editor.read()).toBe('class Solution { a }');
     expect(vi.getTimerCount()).toBe(0);
   });
 
