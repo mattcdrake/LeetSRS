@@ -254,6 +254,23 @@ describe('setupLeetcodeEditorReset', () => {
     expect(vi.getTimerCount()).toBe(0);
   });
 
+  it('keeps code the user starts typing before the reset', async () => {
+    const editor = renderEditor(SOLUTION);
+    const resetClick = vi.spyOn(renderLeetcodeReset(editor), 'click');
+    dispose = setupLeetcodeEditorReset(onResetConfirmed);
+
+    await vi.advanceTimersByTimeAsync(500);
+    requireDefined(document.querySelector('.view-lines')).dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'a', bubbles: true })
+    );
+    editor.write(`${SOLUTION} a`);
+
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(resetClick).not.toHaveBeenCalled();
+    expect(editor.read()).toBe(`${SOLUTION} a`);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
   it('keeps code the user types after the reset', async () => {
     const editor = renderEditor(TEMPLATE);
     const resetClick = vi.spyOn(renderLeetcodeReset(editor), 'click');

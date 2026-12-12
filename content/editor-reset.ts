@@ -19,9 +19,11 @@ const MAX_RESETS = 2;
 const RESET_ICON_SELECTOR = 'svg.fa-arrow-rotate-left, svg[data-icon="arrow-rotate-left"]';
 const CLICKABLE_SELECTOR = 'button, [role="button"]';
 const MODAL_SELECTOR = '[role="dialog"][aria-modal="true"], [role="alertdialog"]';
-const EDITOR_LINES_SELECTOR = '.monaco-editor .view-lines';
+const EDITOR_SELECTOR = '.monaco-editor';
+const EDITOR_LINES_SELECTOR = `${EDITOR_SELECTOR} .view-lines`;
 const CONFIRM_LABELS = ['confirm', '确认', '确定'];
-const USER_INPUT_EVENTS = ['keydown', 'pointerdown', 'paste', 'drop'] as const;
+const USER_INPUT_EVENTS = ['keydown', 'pointerdown', 'paste', 'drop', 'wheel'] as const;
+const USER_EDIT_EVENTS = new Set(['keydown', 'paste', 'drop']);
 
 export function setupLeetcodeEditorReset(onResetConfirmed: () => void): () => void {
   const problemSlug = getCurrentProblemSlug();
@@ -32,8 +34,11 @@ export function setupLeetcodeEditorReset(onResetConfirmed: () => void): () => vo
   let active = true;
   let timerId: number | undefined;
   let userInput = false;
-  const onUserInput = () => {
+  let editedBeforeReset = false;
+  const onUserInput = (event: Event) => {
     userInput = true;
+    if (USER_EDIT_EVENTS.has(event.type) && event.target instanceof Element && event.target.closest(EDITOR_SELECTOR))
+      editedBeforeReset = true;
   };
   for (const type of USER_INPUT_EVENTS) document.addEventListener(type, onUserInput, true);
 
@@ -46,6 +51,8 @@ export function setupLeetcodeEditorReset(onResetConfirmed: () => void): () => vo
     }
     for (const type of USER_INPUT_EVENTS) document.removeEventListener(type, onUserInput, true);
   };
+  // After finish clears the timer, the pending wait never resolves and the
+  // abandoned reset simply stops.
   const wait = (ms = CONTROL_POLL_MS) =>
     new Promise<void>((resolve) => {
       timerId = window.setTimeout(() => {
@@ -122,6 +129,8 @@ export function setupLeetcodeEditorReset(onResetConfirmed: () => void): () => vo
     if (!(await waitFor(findResetButton, CONTROL_TIMEOUT_MS))) return;
     for (let resets = 0; resets < MAX_RESETS; resets++) {
       await waitForSettledEditor();
+      // Keep code the user has started writing before the first reset.
+      if (resets === 0 && editedBeforeReset) return;
       if (!(await resetEditor())) return;
       if (resets === 0) onResetConfirmed();
       if (!(await waitForRestoredCode())) return;
