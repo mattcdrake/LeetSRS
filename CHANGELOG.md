@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.1](https://github.com/mattcdrake/LeetSRS/compare/v1.9.0...v1.9.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* restore automatic code reset for due NeetCode problems ([#834](https://github.com/mattcdrake/LeetSRS/issues/834)) ([e4c5ab1](https://github.com/mattcdrake/LeetSRS/commit/e4c5ab14843fe1439ff6d92c7d264e0e85143cc4))
+
 ## [1.9.0](https://github.com/mattcdrake/LeetSRS/compare/v1.8.0...v1.9.0) (2026-12-12)
 
 
