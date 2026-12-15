@@ -11,6 +11,7 @@ const CONFIRM_TIMEOUT_MS = 2000;
 const RESET_ICON_SELECTOR = 'svg.fa-arrow-rotate-left, svg[data-icon="arrow-rotate-left"]';
 const CLICKABLE_SELECTOR = 'button, [role="button"]';
 const MODAL_SELECTOR = '[role="dialog"][aria-modal="true"], [role="alertdialog"]';
+const NEETCODE_DIALOG = 'cdk-dialog-container[role="dialog"][aria-modal="true"]';
 const CONFIRM_LABELS = ['confirm', '确认', '确定'];
 
 export function setupEditorReset(onResetConfirmed: () => void): () => void {
@@ -122,11 +123,13 @@ export function setupEditorReset(onResetConfirmed: () => void): () => void {
 
 function findNeetcodeResetButton(slug: string): HTMLElement | null {
   // NeetCode updates the URL before replacing the previous problem's editor.
-  if (!document.querySelector(`a[href="/problems/${slug}/question"]`)) return null;
+  const path = `/problems/${slug}/question`;
+  if (!document.querySelector(`a[href="${path}"], a[href^="${path}?"]`)) return null;
   const button = document.querySelector<HTMLButtonElement>(
-    '.editor-toolbar button[data-tooltip="Reset Code"]:not(:disabled)'
+    '.editor-toolbar button:is([aria-label="Reset Code"], [data-tooltip="Reset Code"]):not(:disabled)'
   );
-  if (!button || button.closest('[inert]') || document.querySelector('app-modal .dialog-open')) return null;
+  if (!button || button.closest('[inert]') || document.querySelector(`${NEETCODE_DIALOG}, app-modal .dialog-open`))
+    return null;
   return button;
 }
 
@@ -146,7 +149,7 @@ function findConfirmButton(openDialogs: Set<Element>, neetcode: boolean): HTMLEl
       const title = document.querySelector('h1.problem-title')?.textContent?.trim();
       if (
         !title ||
-        modal.querySelector('h1')?.textContent?.trim() !== 'Reset Code' ||
+        modal.querySelector('h1, h2')?.textContent?.trim() !== 'Reset Code' ||
         modal.querySelector('strong')?.textContent?.trim() !== title
       )
         continue;
@@ -165,8 +168,8 @@ function findConfirmButton(openDialogs: Set<Element>, neetcode: boolean): HTMLEl
 }
 
 function findModals(neetcode: boolean): NodeListOf<Element> {
-  // NeetCode keeps closed dialogs in the DOM, including its history deletion dialog.
+  // The older NeetCode layout keeps closed dialogs in the DOM.
   return document.querySelectorAll(
-    neetcode ? 'app-modal[confirmtext="Reset"] .dialog-open [role="dialog"]' : MODAL_SELECTOR
+    neetcode ? `${NEETCODE_DIALOG}, app-modal[confirmtext="Reset"] .dialog-open [role="dialog"]` : MODAL_SELECTOR
   );
 }
