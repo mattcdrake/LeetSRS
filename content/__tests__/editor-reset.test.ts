@@ -215,6 +215,47 @@ describe('setupEditorReset', () => {
       expect(onResetConfirmed).toHaveBeenCalledOnce();
     });
 
+    it('resets code from a practice list using the current NeetCode toolbar and dialog', async () => {
+      document.body.innerHTML = `
+        <a href="/problems/two-integer-sum/question?list=neetcode150">Question</a>
+        <h1 class="problem-title">Two Sum</h1>
+        <div class="editor-toolbar">
+          <button aria-label="Reset Layout"></button>
+          <button aria-label="Reset Code"></button>
+        </div>`;
+      const layout = vi.spyOn(reset(), 'click');
+      const dialog = document.createElement('cdk-dialog-container');
+      dialog.setAttribute('role', 'dialog');
+      dialog.setAttribute('aria-modal', 'true');
+      dialog.innerHTML = `
+        <header><h2>Reset Code</h2></header><strong>Two Sum</strong>
+        <footer><button>Cancel</button><button>Reset</button></footer>`;
+      const click = vi.spyOn(
+        requireDefined(dialog.querySelector<HTMLButtonElement>('footer button:last-child')),
+        'click'
+      );
+      attachDialog(requireDefined(toolbar().querySelector('button[aria-label="Reset Code"]')), dialog, 100);
+
+      dispose = setupEditorReset(onResetConfirmed);
+      await vi.advanceTimersByTimeAsync(500);
+      expect(layout).not.toHaveBeenCalled();
+      expect(click).toHaveBeenCalledOnce();
+      expect(onResetConfirmed).toHaveBeenCalledOnce();
+    });
+
+    it('leaves an existing NeetCode dialog alone', async () => {
+      toolbar().removeAttribute('inert');
+      document.body.insertAdjacentHTML(
+        'beforeend',
+        '<cdk-dialog-container role="dialog" aria-modal="true"></cdk-dialog-container>'
+      );
+      const click = vi.spyOn(reset(), 'click');
+      dispose = setupEditorReset(onResetConfirmed);
+      await vi.advanceTimersByTimeAsync(10500);
+      expect(click).not.toHaveBeenCalled();
+      expect(onResetConfirmed).not.toHaveBeenCalled();
+    });
+
     it.each(['disabled', 'history', 'edited while loading', 'previous question'])(
       'leaves code alone for %s',
       async (reason) => {
