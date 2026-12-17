@@ -28,7 +28,7 @@ it('includes unique Striver A2Z problems with LeetCode links', () => {
   const roadmap = roadmapSchema.parse(JSON.parse(readFileSync('public/data/roadmaps/striver-a2z.json', 'utf8')));
   const catalog = JSON.parse(readFileSync('public/data/leetcode-catalog-v1.json', 'utf8'));
   const ids = roadmapProblemIds(roadmap);
-  expect(ids).toHaveLength(227);
+  expect(ids).toHaveLength(243);
   expect(new Set(ids).size).toBe(ids.length);
   expect(ids.every((id) => catalog[id]?.sources.includes('leetcode.com'))).toBe(true);
   expect(roadmap.groups).toHaveLength(18);
