@@ -1,8 +1,8 @@
 import { State as FsrsState } from 'ts-fsrs';
 import { addLocalDays, formatLocalDate, isDue } from '@/shared/calendar';
 import type { Card, LearningDocument } from '@/shared/learning-document';
-import { DEFAULT_SETTINGS } from '@/shared/settings';
 import { getCardDueAt, isCardMastered } from '@/shared/card-scheduling';
+import { DEFAULT_SETTINGS } from '@/shared/settings';
 
 function getNewCardAllowance(document: LearningDocument, now: Date): number {
   const maxNewCardsPerDay = document.settings.maxNewCardsPerDay ?? DEFAULT_SETTINGS.maxNewCardsPerDay;
