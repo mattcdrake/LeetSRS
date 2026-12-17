@@ -1,7 +1,7 @@
 import { State } from 'ts-fsrs';
 import { isDue } from './calendar';
-import type { Card } from './learning-document';
 import { getCardDueAt, isCardMastered } from './card-scheduling';
+import type { Card } from './learning-document';
 
 export const CARD_FILTERS = ['due', 'new', 'paused'] as const;
 export type CardFilter = (typeof CARD_FILTERS)[number];
