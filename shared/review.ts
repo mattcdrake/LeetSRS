@@ -2,6 +2,7 @@ import { State as FsrsState } from 'ts-fsrs';
 import { addLocalDays, formatLocalDate, isDue } from '@/shared/calendar';
 import type { Card, LearningDocument } from '@/shared/learning-document';
 import { DEFAULT_SETTINGS } from '@/shared/settings';
+import { getCardDueAt, isCardMastered } from '@/shared/card-scheduling';
 
 function getNewCardAllowance(document: LearningDocument, now: Date): number {
   const maxNewCardsPerDay = document.settings.maxNewCardsPerDay ?? DEFAULT_SETTINGS.maxNewCardsPerDay;
@@ -12,12 +13,12 @@ function getNewCardAllowance(document: LearningDocument, now: Date): number {
 
 function getActiveCardsByDueDate(document: LearningDocument): Card[] {
   return Object.values(document.cards)
-    .filter((card) => !card.paused)
-    .sort((a, b) => a.fsrs.due - b.fsrs.due);
+    .filter((card) => !card.paused && !isCardMastered(card))
+    .sort((a, b) => getCardDueAt(a) - getCardDueAt(b));
 }
 
 export function buildReviewQueue(document: LearningDocument, now: Date): Card[] {
-  const eligibleCards = getActiveCardsByDueDate(document).filter((card) => isDue(card.fsrs.due, now));
+  const eligibleCards = getActiveCardsByDueDate(document).filter((card) => isDue(getCardDueAt(card), now));
   let remainingNewCards = getNewCardAllowance(document, now);
   const queue: Card[] = [];
   for (const card of eligibleCards) {
@@ -45,7 +46,8 @@ export function buildReviewCalendar(document: LearningDocument, now: Date): Reco
   let allowance = getNewCardAllowance(document, now);
 
   for (const card of getActiveCardsByDueDate(document)) {
-    let day = isDue(card.fsrs.due, now) ? today : addLocalDays(new Date(card.fsrs.due), 0);
+    const dueAt = getCardDueAt(card);
+    let day = isDue(dueAt, now) ? today : addLocalDays(new Date(dueAt), 0);
     if (card.fsrs.state === FsrsState.New) {
       if (maxNewCardsPerDay === 0) continue;
       if (day > newCardDay) {
@@ -65,7 +67,7 @@ export function buildReviewCalendar(document: LearningDocument, now: Date): Reco
     const bucket = calendar[key];
     bucket.cards.push(card);
     bucket.count++;
-    if (day.getTime() === today.getTime() && card.fsrs.due < today.getTime()) bucket.overdueCount++;
+    if (day.getTime() === today.getTime() && dueAt < today.getTime()) bucket.overdueCount++;
   }
 
   return calendar;
