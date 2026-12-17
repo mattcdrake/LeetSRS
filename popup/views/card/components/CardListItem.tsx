@@ -142,12 +142,14 @@ function CardDetails({ id, card, now }: { id: string; card: CardWithProblem; now
   };
 
   const details = [
-    ...(card.fsrs.state === FsrsState.New && !card.customSchedule
-      ? []
-      : [
-          `${t.cardStats.stability} ${t.format.stabilityDays(card.fsrs.stability.toFixed(1))}`,
-          `${t.cardStats.difficulty} ${card.fsrs.difficulty.toFixed(1)}`,
-        ]),
+    ...(card.customSchedule
+      ? [`Mastery level ${card.customSchedule.level}`]
+      : card.fsrs.state === FsrsState.New
+        ? []
+        : [
+            `${t.cardStats.stability} ${t.format.stabilityDays(card.fsrs.stability.toFixed(1))}`,
+            `${t.cardStats.difficulty} ${card.fsrs.difficulty.toFixed(1)}`,
+          ]),
     `${t.cardStats.added} ${formatDate(card.createdAt)}`,
   ];
 
