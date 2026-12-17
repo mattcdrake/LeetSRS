@@ -21,6 +21,7 @@ import {
 } from '@/shared/learning-document';
 import type { RoadmapId } from '@/shared/roadmap';
 import type { SettingsUpdate } from '@/shared/settings';
+import { completeCustomRevision, createCustomSchedule, type MasteryLevel } from '@/shared/card-scheduling';
 
 const fsrs = new FSRS(generatorParameters({ maximum_interval: 1000, enable_short_term: false }));
 
@@ -79,6 +80,23 @@ export async function addCard(problem: ProblemReference): Promise<void> {
   await edit((document, now) => {
     if (findCard(document, problem.frontendId)) return UNCHANGED;
     document.cards[problem.frontendId] = createCard(problem, now);
+  });
+}
+
+export async function setCardMasteryLevel(frontendId: string, level: MasteryLevel): Promise<Card> {
+  return edit((document, now) => {
+    const card = requireCard(document, frontendId);
+    card.customSchedule = createCustomSchedule(level, now);
+    return card;
+  });
+}
+
+export async function completeCustomCardRevision(frontendId: string): Promise<Card> {
+  return edit((document, now) => {
+    const card = requireCard(document, frontendId);
+    if (!card.customSchedule) throw new Error('Card does not use the custom mastery scheduler');
+    card.customSchedule = completeCustomRevision(card.customSchedule, now);
+    return card;
   });
 }
 
@@ -200,7 +218,7 @@ export type CardStatus = { due: number; paused: boolean; reps: number };
 
 export async function getCardStatus(frontendId: string): Promise<CardStatus | null> {
   const card = findCard(await readLearningDocument(), frontendId);
-  return card ? { due: card.fsrs.due, paused: card.paused, reps: card.fsrs.reps } : null;
+  return card ? { due: card.customSchedule?.nextDueAt ?? card.fsrs.due, paused: card.paused, reps: card.customSchedule?.completedRevisions ?? card.fsrs.reps } : null;
 }
 
 export async function saveNote(frontendId: string, text: string): Promise<void> {
