@@ -37,10 +37,19 @@ const fsrsCardSchema = z.object({
   learning_steps: count,
 }) satisfies z.ZodType<CardInput>;
 
+export const masteryLevelSchema = z.literal([1, 2, 3, 4]);
+export const customScheduleSchema = z.object({
+  level: masteryLevelSchema,
+  completedRevisions: count,
+  nextDueAt: epochMilliseconds,
+  status: z.enum(['active', 'mastered']),
+});
+
 export const cardSchema = problemReferenceSchema
   .extend({
     createdAt: epochMilliseconds,
     fsrs: fsrsCardSchema,
+    customSchedule: customScheduleSchema.optional(),
     paused: z.boolean(),
     note: noteTextSchema.optional(),
   })
@@ -51,7 +60,10 @@ export const cardSchema = problemReferenceSchema
 
 export const rateCardInputSchema = problemReferenceSchema.extend({ rating: ratingSchema });
 export type RateCardInput = z.infer<typeof rateCardInputSchema>;
-export const saveProblemInputSchema = problemReferenceSchema.extend({ rating: ratingSchema.optional() });
+export const saveProblemInputSchema = problemReferenceSchema.extend({
+  rating: ratingSchema.optional(),
+  masteryLevel: masteryLevelSchema.optional(),
+});
 export type SaveProblemInput = z.infer<typeof saveProblemInputSchema>;
 export type Card = z.infer<typeof cardSchema>;
 export const LEARNING_DOCUMENT_VERSION = 12;

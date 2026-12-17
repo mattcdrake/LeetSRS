@@ -3,6 +3,7 @@ import { localDaysUntil } from '@/shared/calendar';
 import { CARD_FILTERS, type CardFilter, matchesCardFilters } from '@/shared/card-filters';
 import { matchesNeetcodeSearch } from '@/shared/neetcode';
 import { getProblemTitle } from '@/shared/ui/problem-title';
+import { getCardDueAt } from '@/shared/card-scheduling';
 
 export const CARD_SORTS = ['due', 'id', 'added'] as const;
 export type CardSort = (typeof CARD_SORTS)[number];
@@ -38,7 +39,7 @@ const compareCardsByLeetcodeId = (a: CardWithProblem, b: CardWithProblem) => {
 };
 
 const comparators: Record<CardSort, (a: CardWithProblem, b: CardWithProblem) => number> = {
-  due: (a, b) => a.fsrs.due - b.fsrs.due || compareCardsByLeetcodeId(a, b),
+  due: (a, b) => getCardDueAt(a) - getCardDueAt(b) || compareCardsByLeetcodeId(a, b),
   id: compareCardsByLeetcodeId,
   added: (a, b) => b.createdAt - a.createdAt || compareCardsByLeetcodeId(a, b),
 };
@@ -72,7 +73,7 @@ export const countCardFilters = (cards: readonly CardWithProblem[], now: number)
 
 const getGroupId = (card: CardWithProblem, now: Date): CardGroupId => {
   if (card.paused) return 'paused';
-  const days = localDaysUntil(card.fsrs.due, now);
+  const days = localDaysUntil(getCardDueAt(card), now);
   if (days < 0) return 'overdue';
   if (days === 0) return 'today';
   return days <= 7 ? 'week' : 'later';

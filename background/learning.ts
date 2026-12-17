@@ -21,6 +21,7 @@ import {
 } from '@/shared/learning-document';
 import type { RoadmapId } from '@/shared/roadmap';
 import type { SettingsUpdate } from '@/shared/settings';
+import { completeCustomRevision, createCustomSchedule, getCardDueAt, type MasteryLevel } from '@/shared/card-scheduling';
 
 const fsrs = new FSRS(generatorParameters({ maximum_interval: 1000, enable_short_term: false }));
 
@@ -82,6 +83,23 @@ export async function addCard(problem: ProblemReference): Promise<void> {
   });
 }
 
+export async function setCardMasteryLevel(frontendId: string, level: MasteryLevel): Promise<Card> {
+  return edit((document, now) => {
+    const card = requireCard(document, frontendId);
+    card.customSchedule = createCustomSchedule(level, now);
+    return card;
+  });
+}
+
+export async function completeCustomCardRevision(frontendId: string): Promise<Card> {
+  return edit((document, now) => {
+    const card = requireCard(document, frontendId);
+    if (!card.customSchedule) throw new Error('Card does not use the custom mastery scheduler');
+    card.customSchedule = completeCustomRevision(card.customSchedule, now);
+    return card;
+  });
+}
+
 export async function removeCard(frontendId: string): Promise<void> {
   await edit((document) => {
     if (!findCard(document, frontendId)) return UNCHANGED;
@@ -93,7 +111,8 @@ export async function delayCard(frontendId: string, days: number): Promise<void>
   await edit((document) => {
     const card = requireCard(document, frontendId);
     if (days === 0) return UNCHANGED;
-    card.fsrs.due = calculateDelayedDueDate(card.fsrs.due, days);
+    if (card.customSchedule) card.customSchedule.nextDueAt = calculateDelayedDueDate(card.customSchedule.nextDueAt, days);
+    else card.fsrs.due = calculateDelayedDueDate(card.fsrs.due, days);
   });
 }
 
@@ -112,13 +131,17 @@ export function rateCard(input: RateCardInput): Promise<Card> {
 function applyRating(document: LearningDocument, input: RateCardInput, now: Date): Card {
   const { rating, ...problem } = input;
   const card = findCard(document, problem.frontendId) ?? createCard(problem, now);
-  const isNewCard = card.fsrs.state === FsrsState.New;
-  const schedulingResult = fsrs.next(card.fsrs, now, rating);
-  card.fsrs = {
-    ...schedulingResult.card,
-    due: schedulingResult.card.due.getTime(),
-    last_review: schedulingResult.card.last_review?.getTime(),
-  };
+  const isNewCard = !card.customSchedule && card.fsrs.state === FsrsState.New;
+  if (card.customSchedule) {
+    card.customSchedule = completeCustomRevision(card.customSchedule, now);
+  } else {
+    const schedulingResult = fsrs.next(card.fsrs, now, rating);
+    card.fsrs = {
+      ...schedulingResult.card,
+      due: schedulingResult.card.due.getTime(),
+      last_review: schedulingResult.card.last_review?.getTime(),
+    };
+  }
   document.cards[card.frontendId] = card;
   document.reviewActivity = recordReview(document.reviewActivity, now, isNewCard);
   return card;
@@ -142,6 +165,7 @@ const sameValue = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringi
 // Returns a null token when the save succeeded but cannot be undone.
 export async function saveProblem({
   rating,
+  masteryLevel,
   ...problem
 }: SaveProblemInput): Promise<{ card: Card; undoToken: string | null }> {
   let snapshot: UndoSnapshot | undefined;
@@ -152,6 +176,13 @@ export async function saveProblem({
       frontendId: problem.frontendId,
       previousCard: previousCard ? structuredClone(previousCard) : null,
     };
+    if (masteryLevel !== undefined) {
+      const card = previousCard ?? createCard(problem, now);
+      card.customSchedule = createCustomSchedule(masteryLevel, now);
+      document.cards[problem.frontendId] = card;
+      snapshot = { ...previous, savedCard: structuredClone(card), activity: null };
+      return;
+    }
     if (rating !== undefined) {
       const activity = document.reviewActivity;
       const savedCard = structuredClone(applyRating(document, { ...problem, rating }, now));
@@ -196,11 +227,11 @@ export async function undoSave(token: string): Promise<void> {
   await undoSnapshotItem.removeValue();
 }
 
-export type CardStatus = { due: number; paused: boolean; reps: number };
+export type CardStatus = { due: number; paused: boolean; reps: number; mastered: boolean; custom: boolean };
 
 export async function getCardStatus(frontendId: string): Promise<CardStatus | null> {
   const card = findCard(await readLearningDocument(), frontendId);
-  return card ? { due: card.fsrs.due, paused: card.paused, reps: card.fsrs.reps } : null;
+  return card ? { due: getCardDueAt(card), paused: card.paused, reps: card.customSchedule?.completedRevisions ?? card.fsrs.reps, mastered: card.customSchedule?.status === 'mastered', custom: !!card.customSchedule } : null;
 }
 
 export async function saveNote(frontendId: string, text: string): Promise<void> {

@@ -5,6 +5,7 @@ import type { Grade } from 'ts-fsrs';
 import type { CardStatus } from '@/background/learning';
 import { getCurrentProblem } from '@/content/current-problem';
 import { background } from '@/shared/background-service';
+import { MASTERY_INTERVALS, type MasteryLevel } from '@/shared/card-scheduling';
 import { formatDue } from '@/shared/due';
 import type { Translations } from '@/shared/i18n/index';
 import { type RatingPreview, ratingSchema } from '@/shared/learning-document';
@@ -100,6 +101,13 @@ export function RatingMenu({ t, session }: { t: Translations; session: ReturnTyp
   useEffect(() => {
     if (showSaved || !saved) container.current?.focus();
   }, [showSaved, saved]);
+
+  function saveMastery(level: MasteryLevel) {
+    if (!reference || saved || busy || selected !== undefined) return;
+    container.current?.focus();
+    setSelected(10 + level);
+    session.save(reference, undefined, level);
+  }
 
   function save(rating?: Grade) {
     if (!reference || !preview || saved || busy || selected !== undefined) return;
@@ -223,14 +231,30 @@ export function RatingMenu({ t, session }: { t: Translations; session: ReturnTyp
             session.error === 'save' && <ErrorBanner>{t.contentScript.saveFailed}</ErrorBanner>
           )}
           <div className={loadFailed ? 'opacity-60' : undefined}>
-            <RatingOptions
-              t={t}
-              preview={preview}
-              disabled={busy || !preview || selected !== undefined}
-              onSave={save}
-              selected={selected}
-              allowUnrated={allowUnrated && !loadFailed}
-            />
+            <div className="px-3.5 pb-2">
+              <div className="mb-1.5 text-panel-meta font-semibold text-fg-2">Choose mastery level</div>
+              <div className="grid grid-cols-2 gap-1.5">
+                {([1, 2, 3, 4] as const).map((level) => (
+                  <Button key={level} className="rounded-md bg-raised px-2 py-2 text-left text-panel-meta text-fg-2 hover:bg-surface data-disabled:opacity-50" isDisabled={busy || !preview || selected !== undefined || loadFailed} onPress={() => saveMastery(level)}>
+                    <span className="block font-semibold">{['Perfected', 'Minor assistance', 'Struggled', 'Clueless'][level - 1]}</span>
+                    <span className="block text-fg-3">{MASTERY_INTERVALS[level].length} revision{MASTERY_INTERVALS[level].length === 1 ? '' : 's'} · {MASTERY_INTERVALS[level].join(', ')} days</span>
+                  </Button>
+                ))}
+              </div>
+            </div>
+            {!status?.custom && (
+              <>
+                <div className="px-3.5 pb-1 text-panel-meta text-fg-3">Or use FSRS ratings</div>
+                <RatingOptions
+                  t={t}
+                  preview={preview}
+                  disabled={busy || !preview || selected !== undefined}
+                  onSave={save}
+                  selected={selected}
+                  allowUnrated={allowUnrated && !loadFailed}
+                />
+              </>
+            )}
           </div>
         </>
       )}
@@ -297,11 +321,11 @@ function SavedView({
       </span>
       <div role="status" className="min-w-0 flex-1">
         <div className="text-panel-title font-semibold">
-          {saved.rating ? t.contentScript.savedAs(t.ratings[saved.rating]) : t.contentScript.saved}
+          {saved.masteryLevel ? `Saved · ${['Perfected', 'Minor assistance', 'Struggled', 'Clueless'][saved.masteryLevel - 1]}` : saved.rating ? t.contentScript.savedAs(t.ratings[saved.rating]) : t.contentScript.saved}
         </div>
-        {saved.rating && (
+        {(saved.rating || saved.masteryLevel) && (
           <div className="truncate text-panel-meta text-fg-3">
-            {t.contentScript.reviewIn(saved.scheduledDays)} · {t.contentScript.reviewDate(new Date(saved.due))}
+            {saved.masteryLevel ? `Next revision in ${saved.scheduledDays} days` : t.contentScript.reviewIn(saved.scheduledDays)} · {t.contentScript.reviewDate(new Date(saved.due))}
           </div>
         )}
       </div>
@@ -337,7 +361,9 @@ function ErrorBanner({ children, action }: { children: ReactNode; action?: React
 }
 
 function formatStatus(status: CardStatus, t: Translations): string {
+  if (status.mastered) return 'Mastered';
   if (status.paused) return t.cardsView.filters.paused;
+  if (status.custom) return formatDue(status.due, Date.now(), t).label;
   if (status.reps === 0) return t.cardsView.filters.new;
   return formatDue(status.due, Date.now(), t).label;
 }

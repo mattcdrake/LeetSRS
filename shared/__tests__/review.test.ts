@@ -2,6 +2,7 @@ import { State } from 'ts-fsrs';
 import { describe, expect, it } from 'vitest';
 import type { Card, LearningDocument } from '@/shared/learning-document';
 import { buildReviewCalendar, buildReviewQueue } from '@/shared/review';
+import { completeCustomRevision, createCustomSchedule } from '@/shared/card-scheduling';
 import { createMockCard } from '@/test/utils/card-mocks';
 import { buildLearningDocument } from '@/test/utils/learning-document-mocks';
 
@@ -24,6 +25,29 @@ function queueFor(cards: readonly Card[], limit = 3, completed = 0) {
 }
 
 describe('review queue calculations', () => {
+  it('uses custom due dates without consuming the new-card allowance and excludes mastered cards', () => {
+    const customDue = dueCard('custom-due', '2024-01-15T10:00:00');
+    customDue.customSchedule = createCustomSchedule(2, new Date('2024-01-13T10:00:00'));
+    const customFuture = dueCard('custom-future', '2024-01-16T10:00:00');
+    customFuture.customSchedule = createCustomSchedule(2, new Date('2024-01-14T10:00:00'));
+    const mastered = dueCard('mastered', '2024-01-15T10:00:00');
+    let masteredSchedule = createCustomSchedule(1, new Date('2024-01-01T10:00:00'));
+    masteredSchedule = completeCustomRevision(masteredSchedule, new Date('2024-01-08T10:00:00'));
+    mastered.customSchedule = masteredSchedule;
+    const document = buildLearningDocument({
+      cards: {
+        [customDue.frontendId]: customDue,
+        [customFuture.frontendId]: customFuture,
+        [mastered.frontendId]: mastered,
+      },
+      settings: { maxNewCardsPerDay: 0 },
+    });
+    const now = new Date('2024-01-15T12:00:00');
+    expect(buildReviewQueue(document, now)).toEqual([customDue]);
+    expect(buildReviewCalendar(document, now)['2024-01-15'].cards).toEqual([customDue]);
+    expect(buildReviewCalendar(document, now)['2024-01-16'].cards).toEqual([customFuture]);
+  });
+
   it('includes today’s active new and review cards but excludes tomorrow and paused cards', () => {
     const due = dueCard('due', '2024-01-15T09:00:00', State.Review);
     const laterToday = dueCard('later', '2024-01-15T23:59:59.999');

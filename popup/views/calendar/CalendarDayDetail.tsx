@@ -18,6 +18,7 @@ import { formatDue } from '@/shared/due';
 import type { Card } from '@/shared/learning-document';
 import type { ReviewCalendarDay } from '@/shared/review';
 import { getProblemTitle } from '@/shared/ui/problem-title';
+import { getCardDueAt } from '@/shared/card-scheduling';
 
 interface CalendarDayDetailProps {
   date: CalendarDate;
@@ -34,7 +35,7 @@ export function CalendarDayDetail({ date, today, language, day, hasReviews }: Ca
   const { data: metadata, error, refetch } = useQuery(cardMetadataQueryOptions(cards));
   // Overdue cards only land on today; the markers match the day's overdue count.
   const overdueSince = date.compare(today) === 0 ? today.toDate(getLocalTimeZone()).getTime() : -Infinity;
-  const newCount = cards.filter((card) => card.fsrs.state === State.New && card.fsrs.due >= overdueSince).length;
+  const newCount = cards.filter((card) => !card.customSchedule && card.fsrs.state === State.New && getCardDueAt(card) >= overdueSince).length;
 
   let content: ReactNode;
   if (!hasReviews) {
@@ -155,11 +156,11 @@ function ProblemRow({
   const t = useI18n();
   const title = getProblemTitle(problem, card.domain);
   let marker: ReactNode;
-  if (card.fsrs.due < overdueSince) {
+  if (getCardDueAt(card) < overdueSince) {
     marker = (
-      <MetaItem className="text-[var(--ls-warning-text)]">{formatDue(card.fsrs.due, overdueSince, t).label}</MetaItem>
+      <MetaItem className="text-[var(--ls-warning-text)]">{formatDue(getCardDueAt(card), overdueSince, t).label}</MetaItem>
     );
-  } else if (card.fsrs.state === State.New) {
+  } else if (!card.customSchedule && card.fsrs.state === State.New) {
     marker = <MetaItem className="text-accent">{t.roadmaps.new}</MetaItem>;
   }
 

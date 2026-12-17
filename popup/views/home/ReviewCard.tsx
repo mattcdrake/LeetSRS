@@ -2,11 +2,12 @@ import { useQuery } from '@tanstack/react-query';
 import { type CSSProperties, type ReactNode, useId } from 'react';
 import { Button } from 'react-aria-components';
 import { LuArrowUpRight } from 'react-icons/lu';
-import { type Grade, State } from 'ts-fsrs';
+import { Rating, type Grade, State } from 'ts-fsrs';
 import { Difficulty } from '@/popup/components/Difficulty';
 import { useProblemLinks } from '@/popup/hooks/useProblemLinks';
 import { type CardWithProblem, ratingPreviewQueryOptions } from '@/popup/queries/cards';
 import { buttonInteraction } from '@/popup/styles';
+import { MASTERY_INTERVALS } from '@/shared/card-scheduling';
 import { ratingSchema } from '@/shared/learning-document';
 import { getProblemTitle } from '@/shared/ui/problem-title';
 import { RATING_COLORS } from '@/shared/ui/rating-colors';
@@ -34,7 +35,7 @@ export function ReviewCard({ card, onRate, isProcessing = false, children }: Rev
             /
           </span>
           <Difficulty difficulty={card.difficulty} />
-          {card.fsrs.state === State.New && (
+          {card.fsrs.state === State.New && !card.customSchedule && (
             <span className="ml-auto h-5 px-1.5 rounded-md bg-accent-soft text-accent text-caption font-medium grid place-items-center">
               {t.states.new}
             </span>
@@ -49,6 +50,15 @@ export function ReviewCard({ card, onRate, isProcessing = false, children }: Rev
           <span className="min-w-0 break-words">{getProblemTitle(card, card.domain)}</span>
           <LuArrowUpRight aria-hidden="true" className="size-3.5 mt-1 shrink-0 text-tertiary" strokeWidth={2} />
         </a>
+        {card.customSchedule ? (
+          <Button
+            className={`mt-4 h-10 w-full rounded-lg bg-accent-soft px-3 text-body font-semibold text-accent ${buttonInteraction}`}
+            onPress={() => onRate(Rating.Good)}
+            isDisabled={isProcessing}
+          >
+            Complete revision · {card.customSchedule.completedRevisions + 1}/{MASTERY_INTERVALS[card.customSchedule.level].length}
+          </Button>
+        ) : (
         <div className="mt-4 grid grid-cols-4 gap-1.5">
           {[...ratingSchema.values].map((rating) => (
             <Button
@@ -70,6 +80,7 @@ export function ReviewCard({ card, onRate, isProcessing = false, children }: Rev
             </Button>
           ))}
         </div>
+        )}
       </div>
       {children && <div className="border-t border-current px-4 py-1.5">{children}</div>}
     </section>

@@ -14,6 +14,7 @@ import { useSettingsQuery } from '@/popup/queries/settings';
 import { buttonInteraction, iconButton, textButton } from '@/popup/styles';
 import { localDaysUntil } from '@/shared/calendar';
 import { formatDue } from '@/shared/due';
+import { getCardDueAt } from '@/shared/card-scheduling';
 import { getProblemTitle } from '@/shared/ui/problem-title';
 import { useI18n } from '../../../contexts/I18nContext';
 
@@ -103,8 +104,9 @@ function DueStatus({ card, now }: { card: CardWithProblem; now: number }) {
       </span>
     );
   }
-  if (card.fsrs.state === FsrsState.New) return <MetaItem className="text-accent">{t.states.new}</MetaItem>;
-  const { tone, label } = formatDue(card.fsrs.due, now, t);
+  if (card.customSchedule?.status === 'mastered') return <MetaItem className="text-accent">Mastered</MetaItem>;
+  if (card.fsrs.state === FsrsState.New && !card.customSchedule) return <MetaItem className="text-accent">{t.states.new}</MetaItem>;
+  const { tone, label } = formatDue(getCardDueAt(card), now, t);
   const className = {
     overdue: 'text-[var(--ls-warning-text)]',
     today: 'text-primary font-medium',
@@ -120,7 +122,7 @@ function CardDetails({ id, card, now }: { id: string; card: CardWithProblem; now
   const removeCardMutation = useRemoveCardMutation();
   const { isConfirming, startOrConfirm } = useTimedConfirmation();
   const formatDate = (date: number) => formatShortDate(date, settings.language, now);
-  const isOverdue = localDaysUntil(card.fsrs.due, new Date(now)) < 0;
+  const isOverdue = localDaysUntil(getCardDueAt(card), new Date(now)) < 0;
   const deleteLabel = isConfirming ? t.actions.confirmDelete : t.cardsView.deleteCard;
 
   const handlePauseToggle = async () => {
@@ -140,12 +142,14 @@ function CardDetails({ id, card, now }: { id: string; card: CardWithProblem; now
   };
 
   const details = [
-    ...(card.fsrs.state === FsrsState.New
-      ? []
-      : [
-          `${t.cardStats.stability} ${t.format.stabilityDays(card.fsrs.stability.toFixed(1))}`,
-          `${t.cardStats.difficulty} ${card.fsrs.difficulty.toFixed(1)}`,
-        ]),
+    ...(card.customSchedule
+      ? [`Mastery level ${card.customSchedule.level}`]
+      : card.fsrs.state === FsrsState.New
+        ? []
+        : [
+            `${t.cardStats.stability} ${t.format.stabilityDays(card.fsrs.stability.toFixed(1))}`,
+            `${t.cardStats.difficulty} ${card.fsrs.difficulty.toFixed(1)}`,
+          ]),
     `${t.cardStats.added} ${formatDate(card.createdAt)}`,
   ];
 
@@ -156,7 +160,7 @@ function CardDetails({ id, card, now }: { id: string; card: CardWithProblem; now
           label={t.cardStats.nextReview}
           className={isOverdue && !card.paused ? 'text-[var(--ls-warning-text)]' : ''}
         >
-          {formatDate(card.fsrs.due)}
+          {formatDate(getCardDueAt(card))}
         </Fact>
         <Fact label={t.cardStats.lastReview}>
           {card.fsrs.last_review === undefined ? (
@@ -168,7 +172,7 @@ function CardDetails({ id, card, now }: { id: string; card: CardWithProblem; now
             formatDate(card.fsrs.last_review)
           )}
         </Fact>
-        <Fact label={t.cardStats.reviews}>{card.fsrs.reps}</Fact>
+        <Fact label={t.cardStats.reviews}>{card.customSchedule?.completedRevisions ?? card.fsrs.reps}</Fact>
         <Fact label={t.cardStats.lapses}>{card.fsrs.lapses}</Fact>
       </dl>
       <p className="mt-2 pl-[22px] text-caption text-tertiary tabular-nums">{details.join(' · ')}</p>

@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 import type { Grade } from 'ts-fsrs';
 import { background } from '@/shared/background-service';
+import type { MasteryLevel } from '@/shared/card-scheduling';
 import type { ProblemReference } from '@/shared/learning-document';
 
 export type SavedConfirmation = {
@@ -9,6 +10,7 @@ export type SavedConfirmation = {
   scheduledDays: number;
   due: number;
   undoToken: string | null;
+  masteryLevel?: MasteryLevel;
 };
 
 // Lives with the toolbar control, so dismissal cannot lose an in-flight save.
@@ -49,15 +51,18 @@ export function useRatingSession(openRequest: number) {
     error,
     busy,
     dismiss,
-    save(problem: ProblemReference, rating?: Grade) {
+    save(problem: ProblemReference, rating?: Grade, masteryLevel?: MasteryLevel) {
       if (saved) return;
       void run(async () => {
-        const { card, undoToken } = await background.saveProblem({ ...problem, rating });
+        const { card, undoToken } = await background.saveProblem({ ...problem, rating, masteryLevel });
         setConfirmation({
           request: openRequest,
           rating,
-          scheduledDays: card.fsrs.scheduled_days,
-          due: card.fsrs.due,
+          scheduledDays: card.customSchedule
+            ? Math.max(0, Math.ceil((card.customSchedule.nextDueAt - Date.now()) / 86400000))
+            : card.fsrs.scheduled_days,
+          due: card.customSchedule?.nextDueAt ?? card.fsrs.due,
+          masteryLevel: card.customSchedule?.level,
           undoToken,
         });
       }, 'save');

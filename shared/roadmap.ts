@@ -4,7 +4,7 @@ import type { CatalogProblem } from '@/shared/catalog';
 import type { Card, LearningDocument } from '@/shared/learning-document';
 import type { LeetcodeDomain } from '@/shared/leetcode-domain';
 
-export const ROADMAP_IDS = ['blind-75', 'neetcode-150', 'neetcode-250', 'grind-75', 'leetcode-hot-100'] as const;
+export const ROADMAP_IDS = ['blind-75', 'neetcode-150', 'neetcode-250', 'grind-75', 'leetcode-hot-100', 'striver-a2z'] as const;
 export const roadmapIdSchema = z.enum(ROADMAP_IDS);
 export type RoadmapId = z.infer<typeof roadmapIdSchema>;
 
