@@ -357,6 +357,7 @@ function ErrorBanner({ children, action }: { children: ReactNode; action?: React
 }
 
 function formatStatus(status: CardStatus, t: Translations): string {
+  if (status.mastered) return 'Mastered';
   if (status.paused) return t.cardsView.filters.paused;
   if (status.reps === 0) return t.cardsView.filters.new;
   return formatDue(status.due, Date.now(), t).label;
