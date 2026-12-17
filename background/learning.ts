@@ -165,6 +165,7 @@ const sameValue = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringi
 // Returns a null token when the save succeeded but cannot be undone.
 export async function saveProblem({
   rating,
+  masteryLevel,
   ...problem
 }: SaveProblemInput): Promise<{ card: Card; undoToken: string | null }> {
   let snapshot: UndoSnapshot | undefined;
@@ -175,6 +176,13 @@ export async function saveProblem({
       frontendId: problem.frontendId,
       previousCard: previousCard ? structuredClone(previousCard) : null,
     };
+    if (masteryLevel !== undefined) {
+      const card = previousCard ?? createCard(problem, now);
+      card.customSchedule = createCustomSchedule(masteryLevel, now);
+      document.cards[problem.frontendId] = card;
+      snapshot = { ...previous, savedCard: structuredClone(card), activity: null };
+      return;
+    }
     if (rating !== undefined) {
       const activity = document.reviewActivity;
       const savedCard = structuredClone(applyRating(document, { ...problem, rating }, now));
