@@ -35,7 +35,7 @@ export function CalendarDayDetail({ date, today, language, day, hasReviews }: Ca
   const { data: metadata, error, refetch } = useQuery(cardMetadataQueryOptions(cards));
   // Overdue cards only land on today; the markers match the day's overdue count.
   const overdueSince = date.compare(today) === 0 ? today.toDate(getLocalTimeZone()).getTime() : -Infinity;
-  const newCount = cards.filter((card) => card.fsrs.state === State.New && getCardDueAt(card) >= overdueSince).length;
+  const newCount = cards.filter((card) => !card.customSchedule && card.fsrs.state === State.New && getCardDueAt(card) >= overdueSince).length;
 
   let content: ReactNode;
   if (!hasReviews) {
@@ -160,7 +160,7 @@ function ProblemRow({
     marker = (
       <MetaItem className="text-[var(--ls-warning-text)]">{formatDue(getCardDueAt(card), overdueSince, t).label}</MetaItem>
     );
-  } else if (card.fsrs.state === State.New) {
+  } else if (!card.customSchedule && card.fsrs.state === State.New) {
     marker = <MetaItem className="text-accent">{t.roadmaps.new}</MetaItem>;
   }
 
