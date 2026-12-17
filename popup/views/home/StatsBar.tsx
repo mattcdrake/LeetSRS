@@ -25,7 +25,7 @@ export function StatsBar() {
   const t = useI18n();
   const { data: cards = [] } = useReviewQueueQuery();
 
-  const newCount = cards.filter((card) => card.fsrs.state === State.New).length;
+  const newCount = cards.filter((card) => !card.customSchedule && card.fsrs.state === State.New).length;
   const reviewCount = cards.length - newCount;
 
   return (
