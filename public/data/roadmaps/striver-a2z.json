@@ -5,60 +5,52 @@
   "sourceName": "TakeUforward / Striver",
   "groups": [
     {
-      "id": "beginner-problems",
-      "name": "Beginner Problems",
+      "id": "learn-the-basics",
+      "name": "Learn the basics",
       "frontendIds": [
         "7",
         "9",
         "1134",
-        "1838",
-        "1903",
-        "14",
-        "205",
-        "796",
-        "242",
-        "451",
         "125",
-        "1752",
-        "509"
+        "509",
+        "1838"
       ]
     },
     {
-      "id": "arrays",
-      "name": "Arrays",
+      "id": "solve-problems-on-arrays-easy-medium-hard",
+      "name": "Solve Problems on Arrays [Easy -> Medium -> Hard]",
       "frontendIds": [
-        "485",
+        "1752",
+        "26",
         "189",
         "283",
-        "26",
-        "169",
-        "2149",
-        "54",
-        "118",
-        "48",
-        "73",
+        "485",
+        "136",
         "1",
+        "75",
+        "169",
+        "53",
+        "121",
+        "2149",
+        "31",
+        "128",
+        "73",
+        "48",
+        "54",
+        "560",
+        "118",
+        "229",
         "15",
         "18",
-        "75",
-        "31",
-        "229",
+        "56",
+        "88",
         "493",
-        "152",
-        "88"
+        "152"
       ]
     },
     {
-      "id": "hashing",
-      "name": "Hashing",
-      "frontendIds": [
-        "128",
-        "560"
-      ]
-    },
-    {
-      "id": "binary-search",
-      "name": "Binary Search",
+      "id": "binary-search-1d-2d-arrays-search-space",
+      "name": "Binary Search [1D, 2D Arrays, Search Space]",
       "frontendIds": [
         "704",
         "35",
@@ -67,156 +59,187 @@
         "81",
         "153",
         "540",
-        "1283",
+        "162",
         "875",
         "1482",
+        "1283",
         "1011",
         "1539",
-        "162",
-        "4",
-        "774",
         "410",
+        "774",
+        "4",
         "74",
         "240",
         "1901"
       ]
     },
     {
-      "id": "recursion",
-      "name": "Recursion",
+      "id": "strings-basic-and-medium",
+      "name": "Strings [Basic and Medium]",
+      "frontendIds": [
+        "1021",
+        "151",
+        "1903",
+        "14",
+        "205",
+        "796",
+        "242",
+        "451",
+        "1614",
+        "13",
+        "8",
+        "5",
+        "1781"
+      ]
+    },
+    {
+      "id": "learn-linkedlist-single-ll-double-ll-medium-hard-problems",
+      "name": "Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]",
+      "frontendIds": [
+        "237",
+        "876",
+        "206",
+        "141",
+        "142",
+        "234",
+        "328",
+        "19",
+        "2095",
+        "148",
+        "160",
+        "2",
+        "25",
+        "61",
+        "138"
+      ]
+    },
+    {
+      "id": "recursion-patternwise",
+      "name": "Recursion [PatternWise]",
       "frontendIds": [
         "50",
+        "1922",
         "22",
         "39",
         "40",
         "90",
         "216",
         "17",
-        "131",
         "79",
         "51",
-        "37"
+        "37",
+        "282"
       ]
     },
     {
-      "id": "linked-list",
-      "name": "Linked-List",
+      "id": "bit-manipulation-concepts-problems",
+      "name": "Bit Manipulation [Concepts & Problems]",
       "frontendIds": [
-        "237",
-        "2",
-        "328",
-        "19",
-        "206",
-        "876",
-        "2095",
-        "234",
-        "160",
-        "141",
-        "142",
-        "25",
-        "61",
-        "21",
-        "148",
-        "138"
-      ]
-    },
-    {
-      "id": "bit-manipulation",
-      "name": "Bit Manipulation",
-      "frontendIds": [
-        "2220",
-        "136",
+        "231",
         "29",
-        "78"
+        "2220",
+        "78",
+        "204"
       ]
     },
     {
-      "id": "greedy-algorithms",
-      "name": "Greedy Algorithms",
-      "frontendIds": [
-        "455",
-        "860",
-        "55",
-        "435",
-        "57",
-        "56",
-        "678",
-        "135",
-        "45"
-      ]
-    },
-    {
-      "id": "sliding-window-2-pointer",
-      "name": "Sliding Window / 2 Pointer",
-      "frontendIds": [
-        "1423",
-        "3",
-        "1004",
-        "904",
-        "340",
-        "424",
-        "76",
-        "1358",
-        "930",
-        "1248",
-        "992"
-      ]
-    },
-    {
-      "id": "stack-queues",
-      "name": "Stack / Queues",
+      "id": "stack-and-queues-learning-pre-in-post-fix-monotonic-stack-implementation",
+      "name": "Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]",
       "frontendIds": [
         "225",
         "232",
         "20",
+        "155",
         "496",
         "503",
-        "735",
+        "42",
         "907",
+        "735",
         "2104",
         "402",
-        "155",
-        "239",
-        "42",
         "84",
         "85",
+        "239",
         "901",
         "277",
-        "146",
         "460"
       ]
     },
     {
-      "id": "binary-trees",
-      "name": "Binary Trees",
+      "id": "sliding-window-two-pointer-combined-problems",
+      "name": "Sliding Window & Two Pointer Combined Problems",
       "frontendIds": [
-        "94",
+        "3",
+        "1004",
+        "424",
+        "930",
+        "1248",
+        "1358",
+        "1423",
+        "340",
+        "992",
+        "76",
+        "727"
+      ]
+    },
+    {
+      "id": "heaps-learning-medium-hard-problems",
+      "name": "Heaps [Learning, Medium, Hard Problems]",
+      "frontendIds": [
+        "23",
+        "621",
+        "846",
+        "355",
+        "703",
+        "295",
+        "347"
+      ]
+    },
+    {
+      "id": "greedy-algorithms-easy-medium-hard",
+      "name": "Greedy Algorithms [Easy, Medium/Hard]",
+      "frontendIds": [
+        "455",
+        "860",
+        "678",
+        "55",
+        "45",
+        "135",
+        "57",
+        "435"
+      ]
+    },
+    {
+      "id": "binary-trees-traversals-medium-and-hard-problems",
+      "name": "Binary Trees [Traversals, Medium and Hard Problems]",
+      "frontendIds": [
         "144",
+        "94",
         "145",
         "102",
         "104",
-        "100",
         "110",
         "543",
         "124",
-        "101",
+        "100",
         "103",
         "545",
         "987",
         "199",
+        "101",
         "236",
         "662",
         "863",
         "222",
-        "114",
         "105",
         "106",
-        "297"
+        "297",
+        "114"
       ]
     },
     {
-      "id": "binary-search-trees",
-      "name": "Binary Search Trees",
+      "id": "binary-search-trees-concept-and-problems",
+      "name": "Binary Search Trees [Concept and Problems]",
       "frontendIds": [
         "700",
         "701",
@@ -233,47 +256,42 @@
       ]
     },
     {
-      "id": "heaps",
-      "name": "Heaps",
-      "frontendIds": [
-        "703"
-      ]
-    },
-    {
-      "id": "graphs",
-      "name": "Graphs",
+      "id": "graphs-concepts-problems",
+      "name": "Graphs [Concepts & Problems]",
       "frontendIds": [
         "547",
-        "200",
-        "733",
-        "1020",
         "994",
+        "733",
+        "207",
         "542",
         "130",
-        "207",
-        "785",
-        "802",
-        "210",
-        "269",
+        "1020",
         "127",
         "126",
+        "200",
+        "785",
+        "210",
+        "802",
+        "269",
         "1091",
         "1631",
         "787",
+        "743",
         "1976",
         "1334",
         "1319",
+        "947",
         "721",
         "305",
         "827",
-        "947",
-        "1520",
-        "1192"
+        "778",
+        "1192",
+        "1520"
       ]
     },
     {
-      "id": "dynamic-programming",
-      "name": "Dynamic Programming",
+      "id": "dynamic-programming-patterns-and-problems",
+      "name": "Dynamic Programming [Patterns and Problems]",
       "frontendIds": [
         "70",
         "198",
@@ -282,21 +300,11 @@
         "63",
         "64",
         "120",
-        "121",
-        "122",
-        "123",
-        "188",
-        "714",
         "416",
         "2035",
         "322",
         "494",
         "518",
-        "300",
-        "368",
-        "1048",
-        "673",
-        "1143",
         "516",
         "1312",
         "583",
@@ -304,10 +312,20 @@
         "115",
         "72",
         "44",
+        "122",
+        "123",
+        "188",
+        "309",
+        "714",
+        "368",
+        "1048",
+        "673",
+        "1547",
         "312",
+        "1106",
         "132",
         "1043",
-        "1106"
+        "1277"
       ]
     },
     {
@@ -320,23 +338,15 @@
       ]
     },
     {
-      "id": "strings-advanced-algo",
-      "name": "Strings (Advanced Algo)",
+      "id": "strings",
+      "name": "Strings",
       "frontendIds": [
-        "151",
         "921",
         "38",
         "686",
         "28",
-        "214",
-        "1392"
-      ]
-    },
-    {
-      "id": "maths",
-      "name": "Maths",
-      "frontendIds": [
-        "204"
+        "1392",
+        "647"
       ]
     }
   ]
