@@ -227,11 +227,11 @@ export async function undoSave(token: string): Promise<void> {
   await undoSnapshotItem.removeValue();
 }
 
-export type CardStatus = { due: number; paused: boolean; reps: number };
+export type CardStatus = { due: number; paused: boolean; reps: number; mastered: boolean };
 
 export async function getCardStatus(frontendId: string): Promise<CardStatus | null> {
   const card = findCard(await readLearningDocument(), frontendId);
-  return card ? { due: getCardDueAt(card), paused: card.paused, reps: card.customSchedule?.completedRevisions ?? card.fsrs.reps } : null;
+  return card ? { due: getCardDueAt(card), paused: card.paused, reps: card.customSchedule?.completedRevisions ?? card.fsrs.reps, mastered: card.customSchedule?.status === 'mastered' } : null;
 }
 
 export async function saveNote(frontendId: string, text: string): Promise<void> {
