@@ -37,10 +37,19 @@ const fsrsCardSchema = z.object({
   learning_steps: count,
 }) satisfies z.ZodType<CardInput>;
 
+export const masteryLevelSchema = z.literal([1, 2, 3, 4]);
+export const customScheduleSchema = z.object({
+  level: masteryLevelSchema,
+  completedRevisions: count,
+  nextDueAt: epochMilliseconds,
+  status: z.enum(['active', 'mastered']),
+});
+
 export const cardSchema = problemReferenceSchema
   .extend({
     createdAt: epochMilliseconds,
     fsrs: fsrsCardSchema,
+    customSchedule: customScheduleSchema.optional(),
     paused: z.boolean(),
     note: noteTextSchema.optional(),
   })
