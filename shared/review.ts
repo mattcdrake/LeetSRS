@@ -48,7 +48,7 @@ export function buildReviewCalendar(document: LearningDocument, now: Date): Reco
   for (const card of getActiveCardsByDueDate(document)) {
     const dueAt = getCardDueAt(card);
     let day = isDue(dueAt, now) ? today : addLocalDays(new Date(dueAt), 0);
-    if (card.fsrs.state === FsrsState.New) {
+    if (!card.customSchedule && card.fsrs.state === FsrsState.New) {
       if (maxNewCardsPerDay === 0) continue;
       if (day > newCardDay) {
         newCardDay = day;
