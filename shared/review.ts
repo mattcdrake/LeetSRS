@@ -22,7 +22,7 @@ export function buildReviewQueue(document: LearningDocument, now: Date): Card[] 
   let remainingNewCards = getNewCardAllowance(document, now);
   const queue: Card[] = [];
   for (const card of eligibleCards) {
-    if (card.fsrs.state === FsrsState.New) {
+    if (!card.customSchedule && card.fsrs.state === FsrsState.New) {
       if (remainingNewCards === 0) continue;
       remainingNewCards--;
     }
