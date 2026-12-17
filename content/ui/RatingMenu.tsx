@@ -242,15 +242,19 @@ export function RatingMenu({ t, session }: { t: Translations; session: ReturnTyp
                 ))}
               </div>
             </div>
-            <div className="px-3.5 pb-1 text-panel-meta text-fg-3">Or use FSRS ratings</div>
-            <RatingOptions
-              t={t}
-              preview={preview}
-              disabled={busy || !preview || selected !== undefined}
-              onSave={save}
-              selected={selected}
-              allowUnrated={allowUnrated && !loadFailed}
-            />
+            {!status?.custom && (
+              <>
+                <div className="px-3.5 pb-1 text-panel-meta text-fg-3">Or use FSRS ratings</div>
+                <RatingOptions
+                  t={t}
+                  preview={preview}
+                  disabled={busy || !preview || selected !== undefined}
+                  onSave={save}
+                  selected={selected}
+                  allowUnrated={allowUnrated && !loadFailed}
+                />
+              </>
+            )}
           </div>
         </>
       )}
