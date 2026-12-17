@@ -52,6 +52,7 @@ export function isCardMastered(card: Card): boolean {
 }
 
 export function isCustomRevisionDue(card: Card, now: Date): boolean {
-  return !!card.customSchedule && card.customSchedule.status === 'active' &&
-    card.customSchedule.nextDueAt < new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
+  if (!card.customSchedule || card.customSchedule.status !== 'active') return false;
+  const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  return card.customSchedule.nextDueAt < tomorrow.getTime();
 }
