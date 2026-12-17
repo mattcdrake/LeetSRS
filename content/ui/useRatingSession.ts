@@ -1,8 +1,8 @@
 import { useCallback, useRef, useState } from 'react';
 import type { Grade } from 'ts-fsrs';
 import { background } from '@/shared/background-service';
-import type { ProblemReference } from '@/shared/learning-document';
 import type { MasteryLevel } from '@/shared/card-scheduling';
+import type { ProblemReference } from '@/shared/learning-document';
 
 export type SavedConfirmation = {
   request: number;
@@ -58,7 +58,9 @@ export function useRatingSession(openRequest: number) {
         setConfirmation({
           request: openRequest,
           rating,
-          scheduledDays: card.customSchedule ? Math.max(0, Math.ceil((card.customSchedule.nextDueAt - Date.now()) / 86400000)) : card.fsrs.scheduled_days,
+          scheduledDays: card.customSchedule
+            ? Math.max(0, Math.ceil((card.customSchedule.nextDueAt - Date.now()) / 86400000))
+            : card.fsrs.scheduled_days,
           due: card.customSchedule?.nextDueAt ?? card.fsrs.due,
           masteryLevel: card.customSchedule?.level,
           undoToken,
