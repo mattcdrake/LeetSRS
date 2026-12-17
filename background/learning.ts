@@ -21,7 +21,7 @@ import {
 } from '@/shared/learning-document';
 import type { RoadmapId } from '@/shared/roadmap';
 import type { SettingsUpdate } from '@/shared/settings';
-import { completeCustomRevision, createCustomSchedule, type MasteryLevel } from '@/shared/card-scheduling';
+import { completeCustomRevision, createCustomSchedule, getCardDueAt, type MasteryLevel } from '@/shared/card-scheduling';
 
 const fsrs = new FSRS(generatorParameters({ maximum_interval: 1000, enable_short_term: false }));
 
@@ -111,7 +111,8 @@ export async function delayCard(frontendId: string, days: number): Promise<void>
   await edit((document) => {
     const card = requireCard(document, frontendId);
     if (days === 0) return UNCHANGED;
-    card.fsrs.due = calculateDelayedDueDate(card.fsrs.due, days);
+    if (card.customSchedule) card.customSchedule.nextDueAt = calculateDelayedDueDate(card.customSchedule.nextDueAt, days);
+    else card.fsrs.due = calculateDelayedDueDate(card.fsrs.due, days);
   });
 }
 
@@ -130,13 +131,17 @@ export function rateCard(input: RateCardInput): Promise<Card> {
 function applyRating(document: LearningDocument, input: RateCardInput, now: Date): Card {
   const { rating, ...problem } = input;
   const card = findCard(document, problem.frontendId) ?? createCard(problem, now);
-  const isNewCard = card.fsrs.state === FsrsState.New;
-  const schedulingResult = fsrs.next(card.fsrs, now, rating);
-  card.fsrs = {
-    ...schedulingResult.card,
-    due: schedulingResult.card.due.getTime(),
-    last_review: schedulingResult.card.last_review?.getTime(),
-  };
+  const isNewCard = !card.customSchedule && card.fsrs.state === FsrsState.New;
+  if (card.customSchedule) {
+    card.customSchedule = completeCustomRevision(card.customSchedule, now);
+  } else {
+    const schedulingResult = fsrs.next(card.fsrs, now, rating);
+    card.fsrs = {
+      ...schedulingResult.card,
+      due: schedulingResult.card.due.getTime(),
+      last_review: schedulingResult.card.last_review?.getTime(),
+    };
+  }
   document.cards[card.frontendId] = card;
   document.reviewActivity = recordReview(document.reviewActivity, now, isNewCard);
   return card;
@@ -218,7 +223,7 @@ export type CardStatus = { due: number; paused: boolean; reps: number };
 
 export async function getCardStatus(frontendId: string): Promise<CardStatus | null> {
   const card = findCard(await readLearningDocument(), frontendId);
-  return card ? { due: card.customSchedule?.nextDueAt ?? card.fsrs.due, paused: card.paused, reps: card.customSchedule?.completedRevisions ?? card.fsrs.reps } : null;
+  return card ? { due: getCardDueAt(card), paused: card.paused, reps: card.customSchedule?.completedRevisions ?? card.fsrs.reps } : null;
 }
 
 export async function saveNote(frontendId: string, text: string): Promise<void> {
