@@ -2,10 +2,10 @@ import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 're
 import { Button } from 'react-aria-components';
 import { LuCheck, LuCircleAlert, LuUndo2 } from 'react-icons/lu';
 import type { Grade } from 'ts-fsrs';
-import { MASTERY_INTERVALS, type MasteryLevel } from '@/shared/card-scheduling';
 import type { CardStatus } from '@/background/learning';
 import { getCurrentProblem } from '@/content/current-problem';
 import { background } from '@/shared/background-service';
+import { MASTERY_INTERVALS, type MasteryLevel } from '@/shared/card-scheduling';
 import { formatDue } from '@/shared/due';
 import type { Translations } from '@/shared/i18n/index';
 import { type RatingPreview, ratingSchema } from '@/shared/learning-document';
