@@ -142,7 +142,7 @@ function CardDetails({ id, card, now }: { id: string; card: CardWithProblem; now
   };
 
   const details = [
-    ...(card.fsrs.state === FsrsState.New
+    ...(card.fsrs.state === FsrsState.New && !card.customSchedule
       ? []
       : [
           `${t.cardStats.stability} ${t.format.stabilityDays(card.fsrs.stability.toFixed(1))}`,
@@ -170,7 +170,7 @@ function CardDetails({ id, card, now }: { id: string; card: CardWithProblem; now
             formatDate(card.fsrs.last_review)
           )}
         </Fact>
-        <Fact label={t.cardStats.reviews}>{card.fsrs.reps}</Fact>
+        <Fact label={t.cardStats.reviews}>{card.customSchedule?.completedRevisions ?? card.fsrs.reps}</Fact>
         <Fact label={t.cardStats.lapses}>{card.fsrs.lapses}</Fact>
       </dl>
       <p className="mt-2 pl-[22px] text-caption text-tertiary tabular-nums">{details.join(' · ')}</p>
