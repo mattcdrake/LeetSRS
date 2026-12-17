@@ -40,11 +40,11 @@ import {
   problemReferenceSchema,
   rateCardInputSchema,
   saveProblemInputSchema,
+  masteryLevelSchema,
 } from '@/shared/learning-document';
 import { ratingCtaResolutionSchema, writeRatingCtaResolution } from '@/shared/rating-cta';
 import { roadmapIdSchema } from '@/shared/roadmap';
 import { settingsUpdateSchema } from '@/shared/settings';
-import { masteryLevelSchema } from '@/shared/learning-document';
 
 export function createBackgroundService(ready: Promise<void>) {
   function command<Args extends unknown[], Result>(
