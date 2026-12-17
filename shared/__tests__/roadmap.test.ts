@@ -31,7 +31,7 @@ it('includes unique Striver A2Z problems with LeetCode links', () => {
   expect(ids).toHaveLength(227);
   expect(new Set(ids).size).toBe(ids.length);
   expect(ids.every((id) => catalog[id]?.sources.includes('leetcode.com'))).toBe(true);
-  expect(roadmap.groups).toHaveLength(19);
+  expect(roadmap.groups).toHaveLength(18);
 });
 
 it('counts each roadmap problem in one progress segment', () => {
