@@ -15,7 +15,7 @@ import { buttonInteraction, iconButton, textButton } from '@/popup/styles';
 import { localDaysUntil } from '@/shared/calendar';
 import { formatDue } from '@/shared/due';
 import { getProblemTitle } from '@/shared/ui/problem-title';
-import { getCardDueAt, isCardMastered } from '@/shared/card-scheduling';
+import { getCardDueAt } from '@/shared/card-scheduling';
 import { useI18n } from '../../../contexts/I18nContext';
 
 interface CardListItemProps {
