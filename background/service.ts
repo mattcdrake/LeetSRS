@@ -17,6 +17,8 @@ import {
   saveNote,
   saveProblem,
   setActiveRoadmap,
+  setCardMasteryLevel,
+  completeCustomCardRevision,
   setPauseStatus,
   setRoadmapProblemSkipped,
   undoSave,
@@ -42,6 +44,7 @@ import {
 import { ratingCtaResolutionSchema, writeRatingCtaResolution } from '@/shared/rating-cta';
 import { roadmapIdSchema } from '@/shared/roadmap';
 import { settingsUpdateSchema } from '@/shared/settings';
+import { masteryLevelSchema } from '@/shared/learning-document';
 
 export function createBackgroundService(ready: Promise<void>) {
   function command<Args extends unknown[], Result>(
@@ -87,6 +90,8 @@ export function createBackgroundService(ready: Promise<void>) {
     previewRatings: command(z.tuple([problemReferenceSchema]), previewRatings),
     addCard: command(z.tuple([problemReferenceSchema]), addCard),
     removeCard: command(z.tuple([frontendId]), removeCard),
+    setCardMasteryLevel: command(z.tuple([frontendId, masteryLevelSchema]), setCardMasteryLevel),
+    completeCustomCardRevision: command(z.tuple([frontendId]), completeCustomCardRevision),
     delayCard: command(z.tuple([frontendId, z.int().nonnegative()]), delayCard),
     setPauseStatus: command(z.tuple([frontendId, z.boolean()]), setPauseStatus),
     rateCard: command(z.tuple([rateCardInputSchema]), rateCard),
