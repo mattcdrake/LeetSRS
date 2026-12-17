@@ -9,7 +9,7 @@ export type CardFilter = (typeof CARD_FILTERS)[number];
 export function matchesCardFilters(card: Card, filters: readonly CardFilter[], now: number): boolean {
   const matches: Record<CardFilter, boolean> = {
     due: isDue(getCardDueAt(card), new Date(now)),
-    new: card.fsrs.state === State.New,
+    new: !card.customSchedule && card.fsrs.state === State.New,
     paused: card.paused,
   };
   return filters.every((filter) => matches[filter]);
