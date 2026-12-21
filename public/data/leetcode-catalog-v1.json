@@ -59859,6 +59859,97 @@
       "leetcode.com"
     ]
   },
+  "4143": {
+    "frontendId": "4143",
+    "title": "Minimum Moves to Reach Target With a Pawn",
+    "translatedTitle": "用兵到达目标所需的最少移动步数",
+    "slug": "minimum-moves-to-reach-target-with-a-pawn",
+    "difficulty": "hard",
+    "isPaidOnly": true,
+    "topics": [],
+    "sources": [
+      "leetcode.cn",
+      "leetcode.com"
+    ]
+  },
+  "4144": {
+    "frontendId": "4144",
+    "title": "Sum of Subarray Extremum Ratios I",
+    "translatedTitle": "子数组极值比之和 I",
+    "slug": "sum-of-subarray-extremum-ratios-i",
+    "difficulty": "easy",
+    "isPaidOnly": false,
+    "topics": [],
+    "sources": [
+      "leetcode.cn",
+      "leetcode.com"
+    ]
+  },
+  "4145": {
+    "frontendId": "4145",
+    "title": "Count Subarrays With Exactly Two Equal Endpoints",
+    "translatedTitle": "统计恰好两端等值子数组数目",
+    "slug": "count-subarrays-with-exactly-two-equal-endpoints",
+    "difficulty": "medium",
+    "isPaidOnly": false,
+    "topics": [],
+    "sources": [
+      "leetcode.cn",
+      "leetcode.com"
+    ]
+  },
+  "4146": {
+    "frontendId": "4146",
+    "title": "Maximum Score With Switching and Decay Penalties I",
+    "translatedTitle": "切换和衰减惩罚下的最大得分 I",
+    "slug": "maximum-score-with-switching-and-decay-penalties-i",
+    "difficulty": "medium",
+    "isPaidOnly": false,
+    "topics": [],
+    "sources": [
+      "leetcode.cn",
+      "leetcode.com"
+    ]
+  },
+  "4147": {
+    "frontendId": "4147",
+    "title": "Sum of Subarray Extremum Ratios II",
+    "translatedTitle": "子数组极值比之和 II",
+    "slug": "sum-of-subarray-extremum-ratios-ii",
+    "difficulty": "hard",
+    "isPaidOnly": false,
+    "topics": [],
+    "sources": [
+      "leetcode.cn",
+      "leetcode.com"
+    ]
+  },
+  "4148": {
+    "frontendId": "4148",
+    "title": "Total Character Score",
+    "translatedTitle": "字符总分",
+    "slug": "total-character-score",
+    "difficulty": "easy",
+    "isPaidOnly": false,
+    "topics": [],
+    "sources": [
+      "leetcode.cn",
+      "leetcode.com"
+    ]
+  },
+  "4149": {
+    "frontendId": "4149",
+    "title": "Sum of Subarray Extremum Ratios III",
+    "translatedTitle": "子数组极值比之和 III",
+    "slug": "sum-of-subarray-extremum-ratios-iii",
+    "difficulty": "medium",
+    "isPaidOnly": false,
+    "topics": [],
+    "sources": [
+      "leetcode.cn",
+      "leetcode.com"
+    ]
+  },
   "415": {
     "frontendId": "415",
     "title": "Add Strings",
@@ -59871,6 +59962,32 @@
       "simulation",
       "string"
     ],
+    "sources": [
+      "leetcode.cn",
+      "leetcode.com"
+    ]
+  },
+  "4150": {
+    "frontendId": "4150",
+    "title": "Count Good Arrays",
+    "translatedTitle": "统计好数组的数目",
+    "slug": "count-good-arrays",
+    "difficulty": "medium",
+    "isPaidOnly": false,
+    "topics": [],
+    "sources": [
+      "leetcode.cn",
+      "leetcode.com"
+    ]
+  },
+  "4151": {
+    "frontendId": "4151",
+    "title": "Sum of Subarray Extremum Ratios IV",
+    "translatedTitle": "子数组极值比之和 IV",
+    "slug": "sum-of-subarray-extremum-ratios-iv",
+    "difficulty": "hard",
+    "isPaidOnly": false,
+    "topics": [],
     "sources": [
       "leetcode.cn",
       "leetcode.com"
