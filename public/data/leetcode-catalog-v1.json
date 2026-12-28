@@ -59993,6 +59993,71 @@
       "leetcode.com"
     ]
   },
+  "4152": {
+    "frontendId": "4152",
+    "title": "Maximum Score With Switching and Decay Penalties II",
+    "translatedTitle": null,
+    "slug": "maximum-score-with-switching-and-decay-penalties-ii",
+    "difficulty": "hard",
+    "isPaidOnly": true,
+    "topics": [],
+    "sources": [
+      "leetcode.cn",
+      "leetcode.com"
+    ]
+  },
+  "4153": {
+    "frontendId": "4153",
+    "title": "Maximum Reachable Level",
+    "translatedTitle": "最大可达等级",
+    "slug": "maximum-reachable-level",
+    "difficulty": "easy",
+    "isPaidOnly": false,
+    "topics": [],
+    "sources": [
+      "leetcode.cn",
+      "leetcode.com"
+    ]
+  },
+  "4154": {
+    "frontendId": "4154",
+    "title": "Permutation Difference Between Two Strings II",
+    "translatedTitle": "两个字符串的排列差 II",
+    "slug": "permutation-difference-between-two-strings-ii",
+    "difficulty": "medium",
+    "isPaidOnly": false,
+    "topics": [],
+    "sources": [
+      "leetcode.cn",
+      "leetcode.com"
+    ]
+  },
+  "4155": {
+    "frontendId": "4155",
+    "title": "Number of Subarrays With Bitwise AND Equal to GCD I",
+    "translatedTitle": "按位与等于最大公约数的子数组数目 I",
+    "slug": "number-of-subarrays-with-bitwise-and-equal-to-gcd-i",
+    "difficulty": "medium",
+    "isPaidOnly": false,
+    "topics": [],
+    "sources": [
+      "leetcode.cn",
+      "leetcode.com"
+    ]
+  },
+  "4156": {
+    "frontendId": "4156",
+    "title": "Number of Subarrays With Bitwise AND Equal to GCD II",
+    "translatedTitle": "按位与等于最大公约数的子数组数目 II",
+    "slug": "number-of-subarrays-with-bitwise-and-equal-to-gcd-ii",
+    "difficulty": "hard",
+    "isPaidOnly": false,
+    "topics": [],
+    "sources": [
+      "leetcode.cn",
+      "leetcode.com"
+    ]
+  },
   "416": {
     "frontendId": "416",
     "title": "Partition Equal Subset Sum",
